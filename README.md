@@ -64,6 +64,111 @@ Abra `resultados/relatorio.html` para ver tudo. As figuras para o artigo ficam e
 Coloque imagens em `data/reais/<tipo>/` (ex.: `data/reais/cupom/foto1.jpg`) com a transcrição exata em
 `foto1.txt`. Elas entram automaticamente no experimento 1 como tipo `real_<tipo>`.
 
+## Resultados
+
+Execução em CPU (Windows 11, Python 3.11): 56 documentos (7 tipos × 8), 3 motores, com e sem
+pré-processamento, mais o experimento de robustez (4 documentos × 6 degradações × 5 níveis).
+Relatório completo em [`resultados/relatorio.html`](resultados/relatorio.html) e tabelas em
+[`resultados/RESUMO.md`](resultados/RESUMO.md).
+
+### Resultado geral (sem pré-processamento)
+
+| Motor | Acurácia (caractere) | Precisão (palavra) | Recall (palavra) | F1 (palavra) | WER | Tempo/doc |
+|---|---|---|---|---|---|---|
+| EasyOCR | **96,0%** | **93,8%** | **91,8%** | **92,7%** | **10,2%** | 3,90 s |
+| Tesseract | 93,5% | 93,5% | 91,4% | 92,3% | 10,5% | **0,66 s** |
+| RapidOCR | 92,8% | 74,8% | 69,1% | 71,5% | 31,7% | 1,78 s |
+
+![Métricas médias por motor](resultados/graficos/fig1_resumo_motores.png)
+
+### Acurácia de caracteres por tipo de documento
+
+| Tipo | Tesseract | RapidOCR | EasyOCR |
+|---|---|---|---|
+| Impresso limpo | **99,9%** | 95,5% | 98,4% |
+| Digitalizado | 84,5% | **90,5%** | 85,0% |
+| Cupom fiscal | 82,0% | **97,9%** | 97,8% |
+| Tabela | **99,6%** | 96,7% | 98,4% |
+| Manuscrito | 94,5% | 83,4% | **96,2%** |
+| Foto de celular | **97,9%** | 94,4% | 97,5% |
+| Slide/vídeo | 95,8% | 91,0% | **98,8%** |
+
+![Acurácia por tipo](resultados/graficos/fig2_acuracia_por_tipo.png)
+
+### F1 de palavras por tipo de documento
+
+| Tipo | Tesseract | RapidOCR | EasyOCR |
+|---|---|---|---|
+| Impresso limpo | **99,2%** | 76,0% | 93,9% |
+| Digitalizado | 78,4% | 76,2% | **85,5%** |
+| Cupom fiscal | 86,8% | 87,9% | **96,3%** |
+| Tabela | **98,0%** | 80,4% | 97,8% |
+| Manuscrito | **89,2%** | 68,2% | 85,6% |
+| Foto de celular | **99,7%** | 65,6% | 93,5% |
+| Slide/vídeo | 94,6% | 46,0% | **96,7%** |
+
+![F1 por tipo](resultados/graficos/fig3_f1_por_tipo.png)
+
+### Tempo de processamento
+
+| Tipo | Tesseract | RapidOCR | EasyOCR |
+|---|---|---|---|
+| Impresso limpo | **0,60 s** | 2,28 s | 3,51 s |
+| Digitalizado | **0,80 s** | 2,30 s | 4,04 s |
+| Cupom fiscal | **0,58 s** | 1,69 s | 3,42 s |
+| Tabela | **0,46 s** | 0,92 s | 3,33 s |
+| Manuscrito | **0,50 s** | 1,39 s | 3,41 s |
+| Foto de celular | **0,82 s** | 1,95 s | 5,32 s |
+| Slide/vídeo | **0,87 s** | 1,91 s | 4,26 s |
+
+Tempo de carga do modelo (uma vez): Tesseract 0,02 s, RapidOCR 0,3 s, EasyOCR 2,4 s.
+
+![Tempo por tipo](resultados/graficos/fig4_tempo_por_tipo.png)
+
+### Efeito do pré-processamento (Δ acurácia, pontos percentuais)
+
+| Tipo | Tesseract | RapidOCR | EasyOCR |
+|---|---|---|---|
+| Impresso limpo | −0,3 | −1,1 | −3,5 |
+| Digitalizado | **+12,9** | **+4,7** | **+11,1** |
+| Cupom fiscal | **+6,4** | −5,6 | −14,6 |
+| Tabela | −1,0 | −2,8 | −4,0 |
+| Manuscrito | −1,2 | −3,8 | −3,1 |
+| Foto de celular | −10,5 | −0,3 | −7,4 |
+| Slide/vídeo | **+2,1** | **+3,8** | −1,1 |
+
+O pré-processamento custa só cerca de 0,05 s por documento. Ele ajuda nos documentos digitalizados (inclinação e ruído),
+mas prejudica fotos e cupons, em que a binarização apaga traços finos.
+
+![Efeito do pré-processamento](resultados/graficos/fig5_efeito_preproc.png)
+
+### Robustez
+
+AUC normalizada = média da acurácia nos 5 níveis ÷ acurácia sem degradação (1,00 = imune).
+Entre parênteses, a retenção no nível mais severo.
+
+| Degradação | Tesseract | RapidOCR | EasyOCR |
+|---|---|---|---|
+| Ruído gaussiano (σ até 75) | 0,60 (0%) | **1,00** (99%) | **1,00** (100%) |
+| Desfoque (σ até 3,5 px) | 0,90 (59%) | **0,92** (89%) | 0,71 (5%) |
+| Rotação (até 15°) | 0,63 (26%) | **1,00** (100%) | 0,58 (30%) |
+| Compressão JPEG (qualidade até 4) | **1,00** (99%) | 0,93 (96%) | **1,00** (99%) |
+| Baixa resolução (até 25%) | **0,99** (96%) | 0,96 (97%) | 0,88 (50%) |
+| Baixo contraste (até 10%) | **1,00** (100%) | **1,00** (100%) | 0,99 (98%) |
+| **Média** | 0,85 | **0,97** | 0,86 |
+
+![Curvas de robustez](resultados/graficos/fig6_robustez.png)
+
+### Principais conclusões
+
+- **EasyOCR** teve a maior acurácia média (96,0%) e foi o melhor em slide, manuscrito e cupom.
+  É o mais lento (cerca de 6× o Tesseract) e o mais sensível a desfoque e baixa resolução.
+- **Tesseract** é o melhor em documentos limpos e estruturados (impresso, tabela, foto) e o mais rápido.
+  Falha completamente com ruído forte (σ ≥ 50) e com rotação ≥ 10°.
+- **RapidOCR** é o mais robusto (quase imune a rotação e ruído). O F1 de palavras é baixo porque o modelo padrão
+  do PP-OCR não reconhece a maioria dos acentos do português: ignorando acentos, o CER cai de 7,2% para 4,2%.
+- **Pré-processamento** não é universalmente benéfico. Deve ser escolhido conforme o tipo de documento.
+
 ## Metodologia das métricas
 
 O texto reconhecido e o gabarito são normalizados (espaços/quebras de linha → um espaço).
