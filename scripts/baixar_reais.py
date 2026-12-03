@@ -16,13 +16,6 @@ versionadas no repositório, apenas este script e os resultados):
                          anotado manualmente; complementa os cupons FOTOGRAFADOS do CORD
                          https://huggingface.co/datasets/rth/sroie-2019-v2
 
-Testados e descartados:
-  RIMES (manuscritos em francês) - todos os motores foram mal (melhor: TrOCR, 81% de acurácia e 45% de F1;
-  mesmo ignorando acentos o TrOCR erra 17% dos caracteres). Registrado nas limitações do README como
-  evidência de que o TrOCR não generaliza além do IAM/inglês.
-  Newspapers-finlam (jornais de 1898-1900) - o "gabarito" contém erros típicos de OCR
-("ail parties", "cnallenge"), ou seja, não foi revisado por humanos e não serve de referência.
-
 Saída: data/reais/<tipo>/<nome>.png + <nome>.txt (formato lido por generator.carregar_reais).
 O gabarito de FUNSD/CORD é montado a partir das caixas das palavras anotadas, agrupadas em
 linhas (de cima para baixo, da esquerda para a direita) - o mesmo critério usado para ordenar

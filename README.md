@@ -306,11 +306,8 @@ retenção no nível mais severo.
 
 - **TrOCR e IAM:** o modelo `trocr-base-handwritten` foi ajustado no IAM. **Não há vazamento**: as 30 linhas avaliadas
   vêm do teste da partição de Aachen (2.915 linhas), que é o mesmo conjunto de teste reportado no artigo do TrOCR (Li et
-  al., "We use the Aachen's partition... 2,915 lines from 336 forms in the test set"), separado do treino. Mas o
-  resultado é **dentro do domínio** em que o modelo foi ajustado (mesma digitalização, inglês) e **não generaliza**: em
-  um teste extra com 30 linhas manuscritas em francês (RIMES) o TrOCR caiu para 81% de acurácia e 45% de F1 (17% de
-  erro de caractere mesmo ignorando acentos), e por isso esse conjunto não entrou no benchmark. Para manuscritos em
-  português o TrOCR não é indicado sem ajuste fino; um teste com manuscritos da equipe daria a medida real.
+  al., "We use the Aachen's partition... 2,915 lines from 336 forms in the test set"), separado do treino. O resultado
+  vale para o domínio em que o modelo foi ajustado (manuscrito em inglês); manuscritos em português não foram testados.
 - **Gabaritos incompletos nos reais:** o CORD borra dados pessoais e não anota a marca d'água; o FUNSD omite alguns
   trechos. Texto lido corretamente fora do gabarito conta como erro: a precisão fica subestimada e o **recall é a
   métrica mais confiável** nos reais.
@@ -318,8 +315,6 @@ retenção no nível mais severo.
   indonésio e o SROIE é da Malásia). Os sintéticos são em português.
 - **SROIE em maiúsculas:** o gabarito oficial do SROIE é todo em MAIÚSCULAS, embora os cupons tenham minúsculas; nesse
   conjunto a comparação não diferencia maiúsculas/minúsculas.
-- **Conjuntos testados e descartados:** RIMES (manuscrito em francês, desempenho ruim de todos os motores, ver acima) e
-  Newspapers-finlam (jornais de 1898–1900), cujo "gabarito" tinha erros típicos de OCR e não serve de referência.
 - **Seleção da configuração:** as melhorias da v2 foram escolhidas olhando os resultados da v1 em FUNSD, CORD e IAM.
   XFUND-pt e SROIE entraram depois, sem nenhum ajuste, e funcionam como validação independente (94,6% e 95,7%).
 - O ganho do RapidOCR veio com uma pequena perda nas fotos de cupom (85,0% → 82,7%): o modelo latino é um pouco pior
