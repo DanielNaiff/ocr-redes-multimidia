@@ -1,6 +1,0 @@
-' Belém recebeu Visitantes de várias regiões durante o y festival de inverno. O  fhdice
-de a acertos aumentou depois que as imagens passaram POr binarização.
-
-Cada página do acervo foi fotografada com resolução de trezentos pontos por
-: polegada. O sinal analógico é amostrado e quantizado durante o processo de
-digitalização.

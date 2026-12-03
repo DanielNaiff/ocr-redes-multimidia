@@ -1,8 +1,0 @@
-Nome Cidade Nota Faltas
-Marcos Teles Marabá 7,6 9
-Gabriela Reis Bragança 9,6 3
-Ana Souza Marabá 9,6 9
-Carla Dias Castanhal 8,6 2
-Fábio Nunes Santarém 5,5 2
-Lúcia Mendes Bragança 5,2
-Elisa Matos Castanhal 5,8

@@ -1,12 +1,6 @@
-Rounding
-Total
-
-Card Payment
-
-1 [REG] BLACK SAKURA
-1 COOKIE DOH SAUCES
-1 NATA DE COCO
-
-Sub Total
-
-PB1 (10%)
+FES
+q 0
+— 45,455
+É 4545
+| ã
+— 50,000

@@ -1,5 +1,5 @@
 O sinal analógico é amostrado e quantizado durante o processo de
-digitalização, O protocolo uHTTP adaptativo ajusta a qualidade
-conforme as condições da rede. Uma boa iluminação melhora muito 6
+digitalização. O protocolo HTTP adaptativo ajusta a qualidade
+conforme as condições da rede. UMA boa iluminação melhora muito o
 
 resultado da leitura automática de documentos.

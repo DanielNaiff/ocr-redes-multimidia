@@ -1,4 +1,4 @@
-relevantes para a visao hmana. Codecs modernos
+relevantes para a visão humana. Codecs modernos
 reduzem o tamanho dos arquivos sem perda
-perceptivel de gualidade. A transmissao de video pela
-Intervet depende da largura de banoda disponivel.
+perceptível de qualidade. A transmissão de vídeo pela
+Internet depende da largura de banda disponível.

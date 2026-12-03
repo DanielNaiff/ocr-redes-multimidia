@@ -1,4 +1,4 @@
-A latência É o tempo que um pacote leva para 4 da
+A latência É 0 tempo que um pacote leva para W da
 origem até o estimo. O sinal analógico é amostrado e
 quantizado rante o processo de digitalização. O
 aluno deve entregar o relatório final até a próxima

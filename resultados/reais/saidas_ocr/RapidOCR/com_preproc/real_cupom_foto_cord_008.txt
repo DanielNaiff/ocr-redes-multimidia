@@ -1,8 +1,9 @@
-1 [REG] BLACK SAKURA 45.455
+1 [REG] BLACK SAKURA 45,455
 1 COOKIE DOH SAUCES 0
 1 NATA DE COCO 0
-Sub Total 45.455
-PB1 (1L%) 4.545
+Sub Total 45,455
+PB1 (16%) 4,545
 Rounding 0
-Tota! 50,000
-Card Payment 50.000
+Total 50,000
+Card Payment 50,000
+*** ***

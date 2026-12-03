@@ -1,4 +1,3 @@
-A latencia é o tempo que um pacote lera para ir da
-origem ate o destino. O sinal aralbgico é amoyfrado e
-aluno deve entregar o relatorio final ate a proxima
-sexta-feira, as dezoito horas.
+origem até o destino. O sinal analógico é amostrado e
+aluno deve entregar o relatório final até a próxima
+sexta-feira, às dezoito horas.

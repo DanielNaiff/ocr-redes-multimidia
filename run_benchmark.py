@@ -3,7 +3,7 @@
 Experimento 1 (tipos de documento):
     motores x tipos de documento x {sem, com pré-processamento}
 Experimento 2 (robustez):
-    motores x 6 degradações x 5 níveis, sobre documentos impressos limpos
+    motores x 6 degradações x 5 níveis, sobre formulários sintéticos limpos
 
 Uso:
     python run_benchmark.py                    # completo (padrão: 8 docs/tipo)
@@ -39,16 +39,19 @@ def _rodar(motor, img):
 
 def experimento_tipos(docs, motores, com_preproc, pasta_saidas):
     linhas = []
-    total = len(docs) * len(motores) * (2 if com_preproc else 1)
+    total = sum(m.aplicavel(d["tipo"]) for d in docs for m in motores) * (2 if com_preproc else 1)
     k, t_ini = 0, time.perf_counter()
     for d in docs:
         img = cv2.imread(d["imagem"])
         t0 = time.perf_counter()
-        img_pp = preprocess.preprocessar(img) if com_preproc else None
+        info_pp: dict = {}
+        img_pp = preprocess.preprocessar(img, info_pp) if com_preproc else None
         t_pp = time.perf_counter() - t0
         for pp in ([False, True] if com_preproc else [False]):
             entrada = img_pp if pp else img
             for m in motores:
+                if not m.aplicavel(d["tipo"]):  # ex.: TrOCR só em manuscritos
+                    continue
                 texto, dt = _rodar(m, entrada)
                 k += 1
                 r = metrics.avaliar(d["gabarito"], texto)
@@ -56,7 +59,9 @@ def experimento_tipos(docs, motores, com_preproc, pasta_saidas):
                                "tempo_ocr_s": dt, "tempo_preproc_s": t_pp if pp else 0.0,
                                "tempo_total_s": dt + (t_pp if pp else 0.0),
                                "n_chars_gabarito": len(metrics.normalizar(d["gabarito"])),
-                               "largura": img.shape[1], "altura": img.shape[0], **r})
+                               "largura": img.shape[1], "altura": img.shape[0],
+                               "modo_preproc": info_pp.get("modo", "") if pp else "",
+                               "escala_preproc": info_pp.get("escala", 1.0) if pp else 1.0, **r})
                 gab = pasta_saidas / "_gabarito"
                 gab.mkdir(parents=True, exist_ok=True)
                 (gab / f"{d['id']}.txt").write_text(d["gabarito"], encoding="utf-8")
@@ -72,6 +77,7 @@ def experimento_tipos(docs, motores, com_preproc, pasta_saidas):
 def experimento_robustez(docs, motores):
     linhas = []
     tipos_deg = list(degrade.NIVEIS)
+    motores = [m for m in motores if any(m.aplicavel(d["tipo"]) for d in docs)]
     total = len(docs) * len(motores) * (1 + len(tipos_deg) * 4)
     k, t_ini = 0, time.perf_counter()
     for d in docs:
@@ -158,7 +164,8 @@ def main():
     _log(f"Experimento 1 salvo: {len(df1)} execuções")
 
     if not a.sem_robustez:
-        limpos = [d for d in docs if d["tipo"] == "impresso_limpo"][: a.docs_robustez]
+        _log(f"Gerando {a.docs_robustez} formulários limpos para a robustez...")
+        limpos = generator.gerar_base_robustez(RAIZ / "data" / "robustez", a.docs_robustez, a.semente)
         df2 = experimento_robustez(limpos, motores)
         df2.to_csv(saida / "exp2_robustez.csv", index=False, encoding="utf-8")
         _log(f"Experimento 2 salvo: {len(df2)} linhas")

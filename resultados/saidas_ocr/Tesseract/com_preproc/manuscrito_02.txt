@@ -1,5 +1,5 @@
-A compressão com PErdos descarta informações menos
-relevontes para à visão humana. Codecs modernos
-reduzem o tmanho dos arquivos tm perda
-perceptível de qualidade. À transmissão de vídeo pela
-Internet depende da Largura de banda disponível.
+A compressão com PAS descarta informações Menos
+relevantes pora a visão humana. Codecs modernos
+reduzem o tamanho dos arquivos em perola
+perceptível de qualidade. A transmissão de vídeo pela
+Internet depende da Largura ode banda disponivel.

@@ -1,8 +1,0 @@
-Reconhecimento de Texto
-O indice deacertos aumentou depoisque as imagenspassarampor
-binarizacao.
-Os pesquisadores compararam tres algoritmos em condicoes diferentes de
-ruido.
-Cameras de seguranca enviam imagens para servidores na nuvem em
-temporeal.
-Fonte:material didatico da disciplina

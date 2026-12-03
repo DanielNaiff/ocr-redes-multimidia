@@ -1,5 +1,0 @@
-O) jitter representa a variacao do atraso entre pacotes consecutivos. Sistemas multimidia
-combinam texto. audio. imagem e video em uma unica aplicacao. ('odecs modernos
-reduzem o tamanho dos arquivos sem perda perceptivel de qualidade.
-A qualidade de experiencia considera a percepcao do usuario sobre o servico. O protocolo
-H'IrP adaptativo ajusta a qualidade conforme as condicoes da rede.

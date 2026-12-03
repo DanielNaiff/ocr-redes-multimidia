@@ -1,5 +1,0 @@
-Inteligência artificial é usada para indexar e legendar vídeos automaticamente. A
-compressão com perdas descarta informações menos relevantes para a visão humana_
-reconhecimento óptico de caracteres converte imagens de texto em dados editáveis. 0
-jitter representa a variação do atraso entre pacotes consecutivos. 0 aluno deve entregar 0
-relatório final até a próxima sexta-feira; às dezoito horas.

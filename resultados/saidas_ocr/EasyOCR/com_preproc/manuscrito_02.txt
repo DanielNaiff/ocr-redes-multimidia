@@ -1,5 +1,5 @@
-compressão com perdas descarta informações menos
-relevantes para a visão humana. Codecs modernos
+A compressão com perdas descarta informações menos
+relevantes para a visão humana- Codecs modernos
 reduzem 0 tamanho dos arquivos sem perda
 perceptível de qualidade. A transmissão de vídeo pela
 Internet depende da largura de banda disponível .

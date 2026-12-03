@@ -1,0 +1,5 @@
+A latência é o tempo que um pacote leva para ir da
+origem até o destino. O sinal analógico é amostrado e
+quantizado durante o processo de digitalização. O
+aluno deve entregar o relatório final até a próxima
+sexta-feira, às dezoito horas.

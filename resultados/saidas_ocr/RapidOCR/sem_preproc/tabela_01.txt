@@ -1,7 +1,0 @@
-Nome Cidade Nota Faltas
-Ana Souza Ananindeua 5,8 12
-Lucia Mendes Santarem 7,0 3
-Fabio Nunes Braganca 8,4 8
-GabrielaReis Maraba 7,1 12
-iris Costa Castanhal 6,5 4
-Bruno Lima Santarem 4,6 8

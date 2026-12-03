@@ -1,4 +1,4 @@
-relevantes para a visao humana. Codecs modernos
-reduzem o tamanho dos arauivos sem perda
-perceptivel de gualidade. A transmissao de video peia
-internet depende da largura de banda disponivel.
+relevantes para a visão humana. Codecs modernos
+reduzem o tamanho dos arquivos sem perda
+perceptível de qualidade. A transmissão de vídeo pela
+Internet depende da largura de banda disponível.

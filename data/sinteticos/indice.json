@@ -1,195 +1,99 @@
 [
  {
-  "id": "impresso_limpo_00",
-  "tipo": "impresso_limpo",
-  "imagem": "data/sinteticos/impresso_limpo/impresso_limpo_00.png",
-  "gabarito": "O sinal analógico é amostrado e quantizado durante o processo de digitalização.\nA qualidade de experiência considera a percepção do usuário sobre o serviço.\nNa Amazônia, a conectividade ainda é um desafio para muitas comunidades\nribeirinhas.\nCada página do acervo foi fotografada com resolução de trezentos pontos por\npolegada. Sistemas multimídia combinam texto, áudio, imagem e vídeo em uma\núnica aplicação. O açaí, a castanha e o cupuaçu são produtos típicos da\neconomia paraense."
+  "id": "formulario_00",
+  "tipo": "formulario",
+  "imagem": "data/sinteticos/formulario/formulario_00.png",
+  "gabarito": "PROTOCOLO Nº 2026504 Belém, 20/09/2026 Pág. 01\nCOORDENAÇÃO DE PESQUISA E EXTENSÃO\nFICHA DE CADASTRO\nNome: Íris Costa\nMatrícula: 202681399 Curso: Sistemas de Informação\nCidade: Altamira Telefone: (91) 97250-3326\nAssunto: Aproveitamento de estudos\nData: 05/07/2026\nModalidade: Presencial Remoto Híbrido\nOBSERVAÇÃO: Redes de distribuição de conteúdo aproximam os dados dos usuários finais. Bibliotecas digitais preservam\nacervos históricos e facilitam a pesquisa acadêmica.\nRua Fictícia, 606 - Altamira - PA"
  },
  {
-  "id": "impresso_limpo_01",
-  "tipo": "impresso_limpo",
-  "imagem": "data/sinteticos/impresso_limpo/impresso_limpo_01.png",
-  "gabarito": "Mensagens de voz e chamadas de vídeo exigem baixa latência para soarem naturais. O\nreconhecimento óptico de caracteres converte imagens de texto em dados editáveis. O\ncertificado será emitido somente após a confirmação da frequência mínima.\nA latência é o tempo que um pacote leva para ir da origem até o destino. A qualidade de\nexperiência considera a percepção do usuário sobre o serviço."
+  "id": "formulario_01",
+  "tipo": "formulario",
+  "imagem": "data/sinteticos/formulario/formulario_01.png",
+  "gabarito": "PROTOCOLO Nº 2026179 Bragança, 18/02/2026 Pág. 03\nSECRETARIA DE CURSOS DE GRADUAÇÃO\nFICHA DE CADASTRO\nNome: Gabriela Reis\nMatrícula: 202650748 Curso: Ciência da Computação\nCidade: Bragança Telefone: (91) 95259-6112\nAssunto: Revisão de nota da segunda avaliação\nData: 11/12/2026\nModalidade: Presencial Remoto Híbrido\nOBSERVAÇÃO: As notas fiscais eletrônicas simplificaram a contabilidade das pequenas empresas. Uma boa iluminação melhora\nmuito o resultado da leitura automática de documentos.\nRua Fictícia, 175 - Altamira - PA"
  },
  {
-  "id": "impresso_limpo_02",
-  "tipo": "impresso_limpo",
-  "imagem": "data/sinteticos/impresso_limpo/impresso_limpo_02.png",
-  "gabarito": "Câmeras de segurança enviam imagens para servidores na nuvem em tempo real. Uma\nboa iluminação melhora muito o resultado da leitura automática de documentos.\nA qualidade de experiência considera a percepção do usuário sobre o serviço. O\nreconhecimento óptico de caracteres converte imagens de texto em dados editáveis."
+  "id": "formulario_02",
+  "tipo": "formulario",
+  "imagem": "data/sinteticos/formulario/formulario_02.png",
+  "gabarito": "PROTOCOLO Nº 2026630 Ananindeua, 16/02/2026 Pág. 03\nSETOR DE PROTOCOLO ACADÊMICO\nFORMULÁRIO DE SOLICITAÇÃO\nNome: Lúcia Mendes\nMatrícula: 202637584 Curso: Ciência da Computação\nCidade: Castanhal Telefone: (91) 91364-7078\nAssunto: Aproveitamento de estudos\nData: 10/04/2026\nModalidade: Presencial Remoto Híbrido\nOBSERVAÇÃO: A qualidade de experiência considera a percepção do usuário sobre o serviço. Uma boa iluminação melhora\nmuito o resultado da leitura automática de documentos.\nRua Fictícia, 493 - Santarém - PA"
  },
  {
-  "id": "impresso_limpo_03",
-  "tipo": "impresso_limpo",
-  "imagem": "data/sinteticos/impresso_limpo/impresso_limpo_03.png",
-  "gabarito": "Inteligência artificial é usada para indexar e legendar vídeos automaticamente. A\ncompressão com perdas descarta informações menos relevantes para a visão humana.\nO reconhecimento óptico de caracteres converte imagens de texto em dados editáveis. O\njitter representa a variação do atraso entre pacotes consecutivos. O aluno deve entregar o\nrelatório final até a próxima sexta-feira, às dezoito horas."
+  "id": "formulario_03",
+  "tipo": "formulario",
+  "imagem": "data/sinteticos/formulario/formulario_03.png",
+  "gabarito": "PROTOCOLO Nº 2026961 Altamira, 12/02/2026 Pág. 03\nDEPARTAMENTO DE REDES E SISTEMAS\nREQUERIMENTO DE MATRÍCULA\nNome: Lúcia Mendes\nMatrícula: 202650951 Curso: Engenharia Elétrica\nCidade: Castanhal Telefone: (91) 94555-4617\nAssunto: Trancamento parcial de disciplina\nData: 03/01/2026\nModalidade: Presencial Remoto Híbrido\nOBSERVAÇÃO: Inteligência artificial é usada para indexar e legendar vídeos automaticamente. A qualidade de experiência\nconsidera a percepção do usuário sobre o serviço.\nRua Fictícia, 222 - Altamira - PA"
  },
  {
-  "id": "impresso_limpo_04",
-  "tipo": "impresso_limpo",
-  "imagem": "data/sinteticos/impresso_limpo/impresso_limpo_04.png",
-  "gabarito": "Uma boa iluminação melhora muito o resultado da leitura automática de documentos.\nRedes de distribuição de conteúdo aproximam os dados dos usuários finais.\nO certificado será emitido somente após a confirmação da frequência mínima. O índice\nde acertos aumentou depois que as imagens passaram por binarização."
+  "id": "formulario_04",
+  "tipo": "formulario",
+  "imagem": "data/sinteticos/formulario/formulario_04.png",
+  "gabarito": "PROTOCOLO Nº 2026817 Bragança, 13/12/2026 Pág. 01\nCOORDENAÇÃO DE PESQUISA E EXTENSÃO\nREQUERIMENTO DE MATRÍCULA\nNome: Bruno Lima\nMatrícula: 202630551 Curso: Sistemas de Informação\nCidade: Bragança Telefone: (91) 95016-9378\nAssunto: Segunda chamada de prova\nData: 26/03/2026\nModalidade: Presencial Remoto Híbrido\nOBSERVAÇÃO: O jitter representa a variação do atraso entre pacotes consecutivos. A compressão com perdas descarta\ninformações menos relevantes para a visão humana.\nRua Fictícia, 647 - Ananindeua - PA"
  },
  {
-  "id": "impresso_limpo_05",
-  "tipo": "impresso_limpo",
-  "imagem": "data/sinteticos/impresso_limpo/impresso_limpo_05.png",
-  "gabarito": "O jitter representa a variação do atraso entre pacotes consecutivos. Sistemas multimídia\ncombinam texto, áudio, imagem e vídeo em uma única aplicação. Codecs modernos\nreduzem o tamanho dos arquivos sem perda perceptível de qualidade.\nA qualidade de experiência considera a percepção do usuário sobre o serviço. O protocolo\nHTTP adaptativo ajusta a qualidade conforme as condições da rede."
+  "id": "formulario_05",
+  "tipo": "formulario",
+  "imagem": "data/sinteticos/formulario/formulario_05.png",
+  "gabarito": "PROTOCOLO Nº 2026101 Castanhal, 27/08/2026 Pág. 01\nDEPARTAMENTO DE REDES E SISTEMAS\nTERMO DE ENTREGA DE DOCUMENTOS\nNome: Elisa Matos\nMatrícula: 202686263 Curso: Ciência da Computação\nCidade: Marabá Telefone: (91) 95102-9469\nAssunto: Revisão de nota da segunda avaliação\nData: 02/08/2026\nModalidade: Presencial Remoto Híbrido\nOBSERVAÇÃO: Documentos digitalizados frequentemente apresentam ruído, manchas e inclinação. Os pesquisadores\ncompararam três algoritmos em condições diferentes de ruído.\nRua Fictícia, 227 - Altamira - PA"
  },
  {
-  "id": "impresso_limpo_06",
-  "tipo": "impresso_limpo",
-  "imagem": "data/sinteticos/impresso_limpo/impresso_limpo_06.png",
-  "gabarito": "Inteligência artificial é usada para indexar e legendar vídeos automaticamente. Cada\npágina do acervo foi fotografada com resolução de trezentos pontos por polegada. A\nuniversidade publicou o edital com as datas de inscrição e os critérios de seleção.\nDocumentos digitalizados frequentemente apresentam ruído, manchas e inclinação. A\ntransmissão de vídeo pela Internet depende da largura de banda disponível. O protocolo\nHTTP adaptativo ajusta a qualidade conforme as condições da rede."
+  "id": "formulario_06",
+  "tipo": "formulario",
+  "imagem": "data/sinteticos/formulario/formulario_06.png",
+  "gabarito": "PROTOCOLO Nº 2026681 Marabá, 25/10/2026 Pág. 02\nSETOR DE PROTOCOLO ACADÊMICO\nFORMULÁRIO DE SOLICITAÇÃO\nNome: Bruno Lima\nMatrícula: 202693254 Curso: Engenharia da Computação\nCidade: Altamira Telefone: (91) 96494-1871\nAssunto: Segunda chamada de prova\nData: 13/02/2026\nModalidade: Presencial Remoto Híbrido\nOBSERVAÇÃO: Sistemas multimídia combinam texto, áudio, imagem e vídeo em uma única aplicação. Inteligência artificial é\nusada para indexar e legendar vídeos automaticamente.\nRua Fictícia, 827 - Marabá - PA"
  },
  {
-  "id": "impresso_limpo_07",
-  "tipo": "impresso_limpo",
-  "imagem": "data/sinteticos/impresso_limpo/impresso_limpo_07.png",
-  "gabarito": "A reunião do conselho foi adiada para o dia quinze de março, no auditório principal. O\naçaí, a castanha e o cupuaçu são produtos típicos da economia paraense.\nSistemas multimídia combinam texto, áudio, imagem e vídeo em uma única aplicação.\nOs pesquisadores compararam três algoritmos em condições diferentes de ruído."
+  "id": "formulario_07",
+  "tipo": "formulario",
+  "imagem": "data/sinteticos/formulario/formulario_07.png",
+  "gabarito": "PROTOCOLO Nº 2026265 Castanhal, 20/01/2026 Pág. 03\nSECRETARIA DE CURSOS DE GRADUAÇÃO\nFICHA DE CADASTRO\nNome: Fábio Nunes\nMatrícula: 202691482 Curso: Ciência da Computação\nCidade: Marabá Telefone: (91) 93362-5847\nAssunto: Emissão de declaração de vínculo\nData: 10/02/2026\nModalidade: Presencial Remoto Híbrido\nOBSERVAÇÃO: Redes de distribuição de conteúdo aproximam os dados dos usuários finais. As notas fiscais eletrônicas\nsimplificaram a contabilidade das pequenas empresas.\nRua Fictícia, 998 - Belém - PA"
  },
  {
-  "id": "digitalizado_00",
-  "tipo": "digitalizado",
-  "imagem": "data/sinteticos/digitalizado/digitalizado_00.png",
-  "gabarito": "O aluno deve entregar o relatório final até a próxima sexta-feira, às dezoito horas.\nOs pesquisadores compararam três algoritmos em condições diferentes de ruído.\nA universidade publicou o edital com as datas de inscrição e os critérios de\nseleção.\nO sinal analógico é amostrado e quantizado durante o processo de digitalização.\nO índice de acertos aumentou depois que as imagens passaram por binarização."
+  "id": "cupom_foto_00",
+  "tipo": "cupom_foto",
+  "imagem": "data/sinteticos/cupom_foto/cupom_foto_00.png",
+  "gabarito": "         SUPERMERCADO RIO GUAMA\n             CASTANHAL - PA\nCUPOM NAO FISCAL - DOCUMENTO DE TESTE\n2x QUEIJO COALHO KG                53,60\n2x FEIJAO CARIOCA 1KG              15,26\n3x PAO DE FORMA                    31,29\n4x AGUA MINERAL 1,5L              102,52\n3x CAFE TORRADO 500G               13,32\nTOTAL R$                          215,99\nPAGAMENTO: PIX\n19/09/2026 18:51"
  },
  {
-  "id": "digitalizado_01",
-  "tipo": "digitalizado",
-  "imagem": "data/sinteticos/digitalizado/digitalizado_01.png",
-  "gabarito": "Codecs modernos reduzem o tamanho dos arquivos sem perda perceptível de\nqualidade. O índice de acertos aumentou depois que as imagens passaram por\nbinarização. Na Amazônia, a conectividade ainda é um desafio para muitas\ncomunidades ribeirinhas.\nO sinal analógico é amostrado e quantizado durante o processo de digitalização.\nO reconhecimento óptico de caracteres converte imagens de texto em dados\neditáveis."
+  "id": "cupom_foto_01",
+  "tipo": "cupom_foto",
+  "imagem": "data/sinteticos/cupom_foto/cupom_foto_01.png",
+  "gabarito": "          MERCADINHO BOA VISTA\n             ALTAMIRA - PA\nCUPOM NAO FISCAL - DOCUMENTO DE TESTE\n3x LEITE INTEGRAL 1L               27,27\n2x CAFE TORRADO 500G               30,74\n3x MANTEIGA 200G                   72,45\n2x ACUCAR CRISTAL 2KG              27,68\n2x SUCO DE ACEROLA                 33,84\n4x QUEIJO COALHO KG               120,48\nTOTAL R$                          312,46\nPAGAMENTO: CARTAO DEBITO\n20/07/2026 15:48"
  },
  {
-  "id": "digitalizado_02",
-  "tipo": "digitalizado",
-  "imagem": "data/sinteticos/digitalizado/digitalizado_02.png",
-  "gabarito": "Inteligência artificial é usada para indexar e legendar vídeos automaticamente. O\naçaí, a castanha e o cupuaçu são produtos típicos da economia paraense.\nUma boa iluminação melhora muito o resultado da leitura automática de\ndocumentos. O índice de acertos aumentou depois que as imagens passaram por\nbinarização."
+  "id": "cupom_foto_02",
+  "tipo": "cupom_foto",
+  "imagem": "data/sinteticos/cupom_foto/cupom_foto_02.png",
+  "gabarito": "           ATACADO NORTE SUL\n              MARABÁ - PA\nCUPOM NAO FISCAL - DOCUMENTO DE TESTE\n4x CAFE TORRADO 500G               88,68\n4x PAO DE FORMA                   125,52\n1x FARINHA DE MANDIOCA             26,00\n1x SABAO EM PO 1KG                 18,54\n1x FEIJAO CARIOCA 1KG              16,33\n2x DETERGENTE 500ML                40,86\n4x SUCO DE ACEROLA                 88,92\n1x LEITE INTEGRAL 1L               26,11\nTOTAL R$                          430,96\nPAGAMENTO: DINHEIRO\n18/10/2026 13:19"
  },
  {
-  "id": "digitalizado_03",
-  "tipo": "digitalizado",
-  "imagem": "data/sinteticos/digitalizado/digitalizado_03.png",
-  "gabarito": "O açaí, a castanha e o cupuaçu são produtos típicos da economia paraense. O\nprotocolo HTTP adaptativo ajusta a qualidade conforme as condições da rede.\nUma boa iluminação melhora muito o resultado da leitura automática de\ndocumentos.\nNa Amazônia, a conectividade ainda é um desafio para muitas comunidades\nribeirinhas. A compressão com perdas descarta informações menos relevantes\npara a visão humana."
+  "id": "cupom_foto_03",
+  "tipo": "cupom_foto",
+  "imagem": "data/sinteticos/cupom_foto/cupom_foto_03.png",
+  "gabarito": "            EMPORIO DA VILA\n             ALTAMIRA - PA\nCUPOM NAO FISCAL - DOCUMENTO DE TESTE\n2x CAFE TORRADO 500G                9,06\n1x DETERGENTE 500ML                33,02\n1x MACARRAO ESPAGUETE               3,82\n2x AGUA MINERAL 1,5L                5,24\n2x BISCOITO RECHEADO               42,22\n1x LEITE INTEGRAL 1L               18,75\nTOTAL R$                          112,11\nPAGAMENTO: CARTAO DEBITO\n10/07/2026 11:00"
  },
  {
-  "id": "digitalizado_04",
-  "tipo": "digitalizado",
-  "imagem": "data/sinteticos/digitalizado/digitalizado_04.png",
-  "gabarito": "Belém recebeu visitantes de várias regiões durante o festival de inverno. O índice\nde acertos aumentou depois que as imagens passaram por binarização.\nCada página do acervo foi fotografada com resolução de trezentos pontos por\npolegada. O sinal analógico é amostrado e quantizado durante o processo de\ndigitalização."
+  "id": "cupom_foto_04",
+  "tipo": "cupom_foto",
+  "imagem": "data/sinteticos/cupom_foto/cupom_foto_04.png",
+  "gabarito": "          MERCADINHO BOA VISTA\n             ALTAMIRA - PA\nCUPOM NAO FISCAL - DOCUMENTO DE TESTE\n3x SABAO EM PO 1KG                 85,05\n4x FEIJAO CARIOCA 1KG             129,96\n4x PAO DE FORMA                    83,84\n3x ARROZ TIPO 1 5KG                45,84\n1x OLEO DE SOJA 900ML               2,74\nTOTAL R$                          347,43\nPAGAMENTO: CARTAO DEBITO\n03/05/2026 16:46"
  },
  {
-  "id": "digitalizado_05",
-  "tipo": "digitalizado",
-  "imagem": "data/sinteticos/digitalizado/digitalizado_05.png",
-  "gabarito": "Uma boa iluminação melhora muito o resultado da leitura automática de documentos.\nBibliotecas digitais preservam acervos históricos e facilitam a pesquisa acadêmica. Na\nAmazônia, a conectividade ainda é um desafio para muitas comunidades ribeirinhas.\nO açaí, a castanha e o cupuaçu são produtos típicos da economia paraense. O aluno deve\nentregar o relatório final até a próxima sexta-feira, às dezoito horas. As notas fiscais\neletrônicas simplificaram a contabilidade das pequenas empresas."
+  "id": "cupom_foto_05",
+  "tipo": "cupom_foto",
+  "imagem": "data/sinteticos/cupom_foto/cupom_foto_05.png",
+  "gabarito": "           ATACADO NORTE SUL\n            ANANINDEUA - PA\nCUPOM NAO FISCAL - DOCUMENTO DE TESTE\n2x MACARRAO ESPAGUETE               8,96\n4x OLEO DE SOJA 900ML              47,08\n1x SABAO EM PO 1KG                 25,41\n1x DETERGENTE 500ML                31,39\n1x FARINHA DE MANDIOCA             22,21\n1x MANTEIGA 200G                   28,73\nTOTAL R$                          163,78\nPAGAMENTO: PIX\n24/01/2026 15:07"
  },
  {
-  "id": "digitalizado_06",
-  "tipo": "digitalizado",
-  "imagem": "data/sinteticos/digitalizado/digitalizado_06.png",
-  "gabarito": "Os pesquisadores compararam três algoritmos em condições diferentes de\nruído. A reunião do conselho foi adiada para o dia quinze de março, no auditório\nprincipal. Inteligência artificial é usada para indexar e legendar vídeos\nautomaticamente.\nCodecs modernos reduzem o tamanho dos arquivos sem perda perceptível de\nqualidade. A universidade publicou o edital com as datas de inscrição e os\ncritérios de seleção. Belém recebeu visitantes de várias regiões durante o\nfestival de inverno."
+  "id": "cupom_foto_06",
+  "tipo": "cupom_foto",
+  "imagem": "data/sinteticos/cupom_foto/cupom_foto_06.png",
+  "gabarito": "         SUPERMERCADO RIO GUAMA\n             SANTARÉM - PA\nCUPOM NAO FISCAL - DOCUMENTO DE TESTE\n4x PAO DE FORMA                   126,00\n2x FARINHA DE MANDIOCA             34,20\n1x SABAO EM PO 1KG                 12,30\n2x FEIJAO CARIOCA 1KG              47,80\n1x LEITE INTEGRAL 1L               23,39\n1x MACARRAO ESPAGUETE               3,65\n2x SUCO DE ACEROLA                  4,80\nTOTAL R$                          252,14\nPAGAMENTO: CARTAO DEBITO\n08/05/2026 16:50"
  },
  {
-  "id": "digitalizado_07",
-  "tipo": "digitalizado",
-  "imagem": "data/sinteticos/digitalizado/digitalizado_07.png",
-  "gabarito": "A latência é o tempo que um pacote leva para ir da origem até o destino. Redes de\ndistribuição de conteúdo aproximam os dados dos usuários finais. Na Amazônia, a\nconectividade ainda é um desafio para muitas comunidades ribeirinhas.\nCodecs modernos reduzem o tamanho dos arquivos sem perda perceptível de\nqualidade. Sistemas multimídia combinam texto, áudio, imagem e vídeo em uma única\naplicação. O reconhecimento óptico de caracteres converte imagens de texto em dados\neditáveis."
- },
- {
-  "id": "cupom_fiscal_00",
-  "tipo": "cupom_fiscal",
-  "imagem": "data/sinteticos/cupom_fiscal/cupom_fiscal_00.png",
-  "gabarito": "          MERCADINHO BOA VISTA\n             CASTANHAL - PA\nCUPOM NAO FISCAL - DOCUMENTO DE TESTE\n4x AGUA MINERAL 1,5L              137,96\n3x ARROZ TIPO 1 5KG                12,24\n1x SUCO DE ACEROLA                 30,87\n1x DETERGENTE 500ML                 5,69\n3x PAO DE FORMA                    38,70\n2x MANTEIGA 200G                   55,48\n1x MACARRAO ESPAGUETE               5,82\nTOTAL R$                          286,76\nPAGAMENTO: DINHEIRO\n28/02/2026 17:44"
- },
- {
-  "id": "cupom_fiscal_01",
-  "tipo": "cupom_fiscal",
-  "imagem": "data/sinteticos/cupom_fiscal/cupom_fiscal_01.png",
-  "gabarito": "            EMPORIO DA VILA\n             ALTAMIRA - PA\nCUPOM NAO FISCAL - DOCUMENTO DE TESTE\n3x OLEO DE SOJA 900ML              34,89\n4x SUCO DE ACEROLA                 44,76\n3x FARINHA DE MANDIOCA             73,26\n1x PAO DE FORMA                     6,13\n4x MACARRAO ESPAGUETE             133,84\n4x CAFE TORRADO 500G               92,28\nTOTAL R$                          385,16\nPAGAMENTO: CARTAO DEBITO\n11/09/2026 17:34"
- },
- {
-  "id": "cupom_fiscal_02",
-  "tipo": "cupom_fiscal",
-  "imagem": "data/sinteticos/cupom_fiscal/cupom_fiscal_02.png",
-  "gabarito": "          MERCADINHO BOA VISTA\n              MARABÁ - PA\nCUPOM NAO FISCAL - DOCUMENTO DE TESTE\n4x ACUCAR CRISTAL 2KG              14,56\n1x FARINHA DE MANDIOCA             22,15\n3x CAFE TORRADO 500G               17,61\n4x ARROZ TIPO 1 5KG               130,68\n1x LEITE INTEGRAL 1L                8,01\n2x QUEIJO COALHO KG                56,84\n3x MACARRAO ESPAGUETE              98,91\n1x SUCO DE ACEROLA                 15,96\nTOTAL R$                          364,72\nPAGAMENTO: DINHEIRO\n20/06/2026 18:24"
- },
- {
-  "id": "cupom_fiscal_03",
-  "tipo": "cupom_fiscal",
-  "imagem": "data/sinteticos/cupom_fiscal/cupom_fiscal_03.png",
-  "gabarito": "           ATACADO NORTE SUL\n             ALTAMIRA - PA\nCUPOM NAO FISCAL - DOCUMENTO DE TESTE\n2x ACUCAR CRISTAL 2KG              13,08\n1x CAFE TORRADO 500G                3,46\n3x BISCOITO RECHEADO               67,71\n2x SUCO DE ACEROLA                 13,88\n2x LEITE INTEGRAL 1L                9,54\n4x OLEO DE SOJA 900ML              31,88\nTOTAL R$                          139,55\nPAGAMENTO: DINHEIRO\n04/09/2026 15:30"
- },
- {
-  "id": "cupom_fiscal_04",
-  "tipo": "cupom_fiscal",
-  "imagem": "data/sinteticos/cupom_fiscal/cupom_fiscal_04.png",
-  "gabarito": "          MERCADINHO BOA VISTA\n              MARABÁ - PA\nCUPOM NAO FISCAL - DOCUMENTO DE TESTE\n3x SABAO EM PO 1KG                 42,84\n4x LEITE INTEGRAL 1L               71,08\n1x FEIJAO CARIOCA 1KG              29,67\n1x ARROZ TIPO 1 5KG                 3,04\n1x ACUCAR CRISTAL 2KG              10,23\n2x DETERGENTE 500ML                58,52\nTOTAL R$                          215,38\nPAGAMENTO: CARTAO DEBITO\n05/06/2026 09:00"
- },
- {
-  "id": "cupom_fiscal_05",
-  "tipo": "cupom_fiscal",
-  "imagem": "data/sinteticos/cupom_fiscal/cupom_fiscal_05.png",
-  "gabarito": "         SUPERMERCADO RIO GUAMA\n               BELÉM - PA\nCUPOM NAO FISCAL - DOCUMENTO DE TESTE\n3x QUEIJO COALHO KG                15,84\n3x OLEO DE SOJA 900ML              23,40\n2x ARROZ TIPO 1 5KG                44,48\n1x FARINHA DE MANDIOCA             21,42\n3x SABAO EM PO 1KG                 79,44\n1x SUCO DE ACEROLA                  3,17\n3x AGUA MINERAL 1,5L               29,34\nTOTAL R$                          217,09\nPAGAMENTO: CARTAO DEBITO\n06/10/2026 14:46"
- },
- {
-  "id": "cupom_fiscal_06",
-  "tipo": "cupom_fiscal",
-  "imagem": "data/sinteticos/cupom_fiscal/cupom_fiscal_06.png",
-  "gabarito": "           ATACADO NORTE SUL\n               BELÉM - PA\nCUPOM NAO FISCAL - DOCUMENTO DE TESTE\n3x CAFE TORRADO 500G               57,21\n3x QUEIJO COALHO KG                55,89\n4x MACARRAO ESPAGUETE              56,12\n3x SABAO EM PO 1KG                 73,77\n2x AGUA MINERAL 1,5L               10,14\n4x ACUCAR CRISTAL 2KG              69,40\nTOTAL R$                          322,53\nPAGAMENTO: PIX\n03/01/2026 19:53"
- },
- {
-  "id": "cupom_fiscal_07",
-  "tipo": "cupom_fiscal",
-  "imagem": "data/sinteticos/cupom_fiscal/cupom_fiscal_07.png",
-  "gabarito": "           ATACADO NORTE SUL\n              MARABÁ - PA\nCUPOM NAO FISCAL - DOCUMENTO DE TESTE\n3x MANTEIGA 200G                   76,02\n4x FARINHA DE MANDIOCA            126,04\n2x BISCOITO RECHEADO               63,76\n3x SUCO DE ACEROLA                 47,22\n3x AGUA MINERAL 1,5L               16,05\n1x FEIJAO CARIOCA 1KG              12,36\nTOTAL R$                          341,45\nPAGAMENTO: DINHEIRO\n01/07/2026 20:32"
- },
- {
-  "id": "tabela_00",
-  "tipo": "tabela",
-  "imagem": "data/sinteticos/tabela/tabela_00.png",
-  "gabarito": "Nome Cidade Nota Faltas\nJoão Alves Altamira 5,1 6\nBruno Lima Marabá 4,5 8\nDiego Rocha Marabá 6,6 4\nHugo Pinto Belém 9,9 11\nCarla Dias Ananindeua 5,6 10\nMarcos Teles Ananindeua 5,7 12"
- },
- {
-  "id": "tabela_01",
-  "tipo": "tabela",
-  "imagem": "data/sinteticos/tabela/tabela_01.png",
-  "gabarito": "Nome Cidade Nota Faltas\nAna Souza Ananindeua 5,8 12\nLúcia Mendes Santarém 7,0 3\nFábio Nunes Bragança 8,4 8\nGabriela Reis Marabá 7,1 12\nÍris Costa Castanhal 6,5 4\nBruno Lima Santarém 4,6 8"
- },
- {
-  "id": "tabela_02",
-  "tipo": "tabela",
-  "imagem": "data/sinteticos/tabela/tabela_02.png",
-  "gabarito": "Nome Cidade Nota Faltas\nFábio Nunes Marabá 6,0 2\nBruno Lima Castanhal 5,1 9\nHugo Pinto Ananindeua 9,2 3\nÍris Costa Santarém 7,3 11\nAna Souza Altamira 6,5 1\nDiego Rocha Bragança 8,9 8\nJoão Alves Ananindeua 9,3 4\nCarla Dias Altamira 4,2 5"
- },
- {
-  "id": "tabela_03",
-  "tipo": "tabela",
-  "imagem": "data/sinteticos/tabela/tabela_03.png",
-  "gabarito": "Nome Cidade Nota Faltas\nBruno Lima Ananindeua 9,6 11\nJoão Alves Belém 9,1 4\nMarcos Teles Castanhal 8,6 6\nCarla Dias Altamira 8,5 6\nLúcia Mendes Santarém 6,4 2\nElisa Matos Altamira 8,3 12"
- },
- {
-  "id": "tabela_04",
-  "tipo": "tabela",
-  "imagem": "data/sinteticos/tabela/tabela_04.png",
-  "gabarito": "Nome Cidade Nota Faltas\nMarcos Teles Marabá 9,8 8\nDiego Rocha Ananindeua 7,6 7\nElisa Matos Belém 8,2 2\nJoão Alves Bragança 9,4 9\nLúcia Mendes Santarém 9,5 12\nHugo Pinto Santarém 9,5 10\nBruno Lima Santarém 9,4 3\nFábio Nunes Castanhal 8,3 5"
- },
- {
-  "id": "tabela_05",
-  "tipo": "tabela",
-  "imagem": "data/sinteticos/tabela/tabela_05.png",
-  "gabarito": "Nome Cidade Nota Faltas\nMarcos Teles Marabá 7,6 9\nGabriela Reis Bragança 9,6 3\nAna Souza Marabá 9,6 9\nCarla Dias Castanhal 8,6 2\nFábio Nunes Santarém 5,5 2\nLúcia Mendes Bragança 5,2 1\nElisa Matos Castanhal 5,8 4"
- },
- {
-  "id": "tabela_06",
-  "tipo": "tabela",
-  "imagem": "data/sinteticos/tabela/tabela_06.png",
-  "gabarito": "Nome Cidade Nota Faltas\nFábio Nunes Belém 5,5 2\nDiego Rocha Castanhal 6,7 5\nHugo Pinto Santarém 4,2 9\nMarcos Teles Altamira 9,9 2\nAna Souza Castanhal 8,1 12\nGabriela Reis Marabá 4,4 7\nBruno Lima Castanhal 8,7 2\nÍris Costa Altamira 8,6 3\nLúcia Mendes Belém 9,3 9"
- },
- {
-  "id": "tabela_07",
-  "tipo": "tabela",
-  "imagem": "data/sinteticos/tabela/tabela_07.png",
-  "gabarito": "Nome Cidade Nota Faltas\nHugo Pinto Santarém 9,5 9\nGabriela Reis Bragança 6,5 0\nDiego Rocha Belém 5,0 7\nElisa Matos Altamira 6,9 5\nJoão Alves Altamira 8,2 7\nÍris Costa Santarém 5,9 2"
+  "id": "cupom_foto_07",
+  "tipo": "cupom_foto",
+  "imagem": "data/sinteticos/cupom_foto/cupom_foto_07.png",
+  "gabarito": "         SUPERMERCADO RIO GUAMA\n             SANTARÉM - PA\nCUPOM NAO FISCAL - DOCUMENTO DE TESTE\n4x QUEIJO COALHO KG               135,20\n2x SABAO EM PO 1KG                 32,34\n4x FEIJAO CARIOCA 1KG              41,36\n4x AGUA MINERAL 1,5L               91,52\n2x DETERGENTE 500ML                 5,94\n1x ACUCAR CRISTAL 2KG              32,46\nTOTAL R$                          338,82\nPAGAMENTO: DINHEIRO\n10/04/2026 21:36"
  },
  {
   "id": "manuscrito_00",
@@ -238,101 +142,5 @@
   "tipo": "manuscrito",
   "imagem": "data/sinteticos/manuscrito/manuscrito_07.png",
   "gabarito": "O índice de acertos aumentou depois que as imagens\npassaram por binarização. O açaí, a castanha e o cupuaçu\nsão produtos típicos da economia paraense. A reunião do\nconselho foi adiada para o dia quinze de março, no\nauditório principal."
- },
- {
-  "id": "foto_celular_00",
-  "tipo": "foto_celular",
-  "imagem": "data/sinteticos/foto_celular/foto_celular_00.png",
-  "gabarito": "As notas fiscais eletrônicas simplificaram a contabilidade das\npequenas empresas. Documentos digitalizados frequentemente\napresentam ruído, manchas e inclinação.\nA qualidade de experiência considera a percepção do usuário\nsobre o serviço. Câmeras de segurança enviam imagens para\nservidores na nuvem em tempo real."
- },
- {
-  "id": "foto_celular_01",
-  "tipo": "foto_celular",
-  "imagem": "data/sinteticos/foto_celular/foto_celular_01.png",
-  "gabarito": "Cada página do acervo foi fotografada com resolução de trezentos pontos por\npolegada. Codecs modernos reduzem o tamanho dos arquivos sem perda\nperceptível de qualidade.\nNa Amazônia, a conectividade ainda é um desafio para muitas comunidades\nribeirinhas. O açaí, a castanha e o cupuaçu são produtos típicos da economia\nparaense. Os pesquisadores compararam três algoritmos em condições diferentes\nde ruído."
- },
- {
-  "id": "foto_celular_02",
-  "tipo": "foto_celular",
-  "imagem": "data/sinteticos/foto_celular/foto_celular_02.png",
-  "gabarito": "A universidade publicou o edital com as datas de inscrição e os critérios de seleção.\nA transmissão de vídeo pela Internet depende da largura de banda disponível.\nBelém recebeu visitantes de várias regiões durante o festival de inverno.\nO aluno deve entregar o relatório final até a próxima sexta-feira, às dezoito horas. O\nsinal analógico é amostrado e quantizado durante o processo de digitalização. O\ncertificado será emitido somente após a confirmação da frequência mínima."
- },
- {
-  "id": "foto_celular_03",
-  "tipo": "foto_celular",
-  "imagem": "data/sinteticos/foto_celular/foto_celular_03.png",
-  "gabarito": "A universidade publicou o edital com as datas de inscrição e os\ncritérios de seleção. Redes de distribuição de conteúdo aproximam\nos dados dos usuários finais.\nAs notas fiscais eletrônicas simplificaram a contabilidade das\npequenas empresas. Belém recebeu visitantes de várias regiões\ndurante o festival de inverno. O reconhecimento óptico de\ncaracteres converte imagens de texto em dados editáveis."
- },
- {
-  "id": "foto_celular_04",
-  "tipo": "foto_celular",
-  "imagem": "data/sinteticos/foto_celular/foto_celular_04.png",
-  "gabarito": "O reconhecimento óptico de caracteres converte imagens de texto em dados\neditáveis. As notas fiscais eletrônicas simplificaram a contabilidade das pequenas\nempresas.\nA latência é o tempo que um pacote leva para ir da origem até o destino. Sistemas\nmultimídia combinam texto, áudio, imagem e vídeo em uma única aplicação.\nInteligência artificial é usada para indexar e legendar vídeos automaticamente."
- },
- {
-  "id": "foto_celular_05",
-  "tipo": "foto_celular",
-  "imagem": "data/sinteticos/foto_celular/foto_celular_05.png",
-  "gabarito": "Inteligência artificial é usada para indexar e legendar vídeos\nautomaticamente. As notas fiscais eletrônicas simplificaram a\ncontabilidade das pequenas empresas. O índice de acertos\naumentou depois que as imagens passaram por binarização.\nO certificado será emitido somente após a confirmação da\nfrequência mínima. Redes de distribuição de conteúdo aproximam\nos dados dos usuários finais."
- },
- {
-  "id": "foto_celular_06",
-  "tipo": "foto_celular",
-  "imagem": "data/sinteticos/foto_celular/foto_celular_06.png",
-  "gabarito": "Uma boa iluminação melhora muito o resultado da leitura\nautomática de documentos. Os pesquisadores compararam três\nalgoritmos em condições diferentes de ruído.\nA compressão com perdas descarta informações menos relevantes\npara a visão humana. A reunião do conselho foi adiada para o dia\nquinze de março, no auditório principal."
- },
- {
-  "id": "foto_celular_07",
-  "tipo": "foto_celular",
-  "imagem": "data/sinteticos/foto_celular/foto_celular_07.png",
-  "gabarito": "O jitter representa a variação do atraso entre pacotes consecutivos. Os\npesquisadores compararam três algoritmos em condições diferentes de\nruído. Inteligência artificial é usada para indexar e legendar vídeos\nautomaticamente.\nUma boa iluminação melhora muito o resultado da leitura automática de\ndocumentos. O protocolo HTTP adaptativo ajusta a qualidade conforme as\ncondições da rede."
- },
- {
-  "id": "slide_00",
-  "tipo": "slide",
-  "imagem": "data/sinteticos/slide/slide_00.png",
-  "gabarito": "Reconhecimento de Texto\nO índice de acertos aumentou depois que as imagens passaram por\nbinarização.\nOs pesquisadores compararam três algoritmos em condições diferentes de\nruído.\nCâmeras de segurança enviam imagens para servidores na nuvem em\ntempo real.\nFonte: material didático da disciplina"
- },
- {
-  "id": "slide_01",
-  "tipo": "slide",
-  "imagem": "data/sinteticos/slide/slide_01.png",
-  "gabarito": "Reconhecimento de Texto\nMensagens de voz e chamadas de vídeo exigem baixa latência para soarem\nnaturais.\nAs notas fiscais eletrônicas simplificaram a contabilidade das pequenas\nempresas.\nA reunião do conselho foi adiada para o dia quinze de março, no auditório\nprincipal.\nLegenda: aula gravada em Belém, Pará"
- },
- {
-  "id": "slide_02",
-  "tipo": "slide",
-  "imagem": "data/sinteticos/slide/slide_02.png",
-  "gabarito": "Redes de Distribuição\nA transmissão de vídeo pela Internet depende da largura de banda\ndisponível.\nInteligência artificial é usada para indexar e legendar vídeos\nautomaticamente.\nOs pesquisadores compararam três algoritmos em condições diferentes de\nruído.\nFonte: material didático da disciplina"
- },
- {
-  "id": "slide_03",
-  "tipo": "slide",
-  "imagem": "data/sinteticos/slide/slide_03.png",
-  "gabarito": "Reconhecimento de Texto\nCada página do acervo foi fotografada com resolução de trezentos pontos\npor polegada.\nSistemas multimídia combinam texto, áudio, imagem e vídeo em uma única\naplicação.\nO açaí, a castanha e o cupuaçu são produtos típicos da economia paraense.\nTransmissão ao vivo - turma de Redes Multimídia"
- },
- {
-  "id": "slide_04",
-  "tipo": "slide",
-  "imagem": "data/sinteticos/slide/slide_04.png",
-  "gabarito": "Redes de Distribuição\nO açaí, a castanha e o cupuaçu são produtos típicos da economia paraense.\nO índice de acertos aumentou depois que as imagens passaram por\nbinarização.\nO sinal analógico é amostrado e quantizado durante o processo de\ndigitalização.\nLegenda: aula gravada em Belém, Pará"
- },
- {
-  "id": "slide_05",
-  "tipo": "slide",
-  "imagem": "data/sinteticos/slide/slide_05.png",
-  "gabarito": "Reconhecimento de Texto\nNa Amazônia, a conectividade ainda é um desafio para muitas comunidades\nribeirinhas.\nInteligência artificial é usada para indexar e legendar vídeos\nautomaticamente.\nA reunião do conselho foi adiada para o dia quinze de março, no auditório\nprincipal.\nTransmissão ao vivo - turma de Redes Multimídia"
- },
- {
-  "id": "slide_06",
-  "tipo": "slide",
-  "imagem": "data/sinteticos/slide/slide_06.png",
-  "gabarito": "Streaming Adaptativo\nO certificado será emitido somente após a confirmação da frequência\nmínima.\nO açaí, a castanha e o cupuaçu são produtos típicos da economia paraense.\nAs notas fiscais eletrônicas simplificaram a contabilidade das pequenas\nempresas.\nLegenda: aula gravada em Belém, Pará"
- },
- {
-  "id": "slide_07",
-  "tipo": "slide",
-  "imagem": "data/sinteticos/slide/slide_07.png",
-  "gabarito": "Comunicação em Tempo Real\nA universidade publicou o edital com as datas de inscrição e os critérios de\nseleção.\nRedes de distribuição de conteúdo aproximam os dados dos usuários finais.\nA transmissão de vídeo pela Internet depende da largura de banda\ndisponível.\nLegenda: aula gravada em Belém, Pará"
  }
 ]

@@ -10,3 +10,7 @@ streamlit
 # EasyOCR (instalar o PyTorch CPU antes para evitar baixar a versão CUDA de ~2 GB):
 #   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 easyocr
+# TrOCR (manuscritos) e leitura dos conjuntos reais (parquet)
+transformers
+sentencepiece
+pyarrow

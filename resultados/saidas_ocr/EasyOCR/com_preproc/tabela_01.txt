@@ -1,7 +1,0 @@
-Nome Cldade Nota Faltas
-Ana Souza Ananindeua 5,8 12
-Lúcia Mendes Sanlarem 7,0
-Fabio Nunes Bragança 8,4 8
-Gabriela Reis Marabà 7,1 12
-Iris Costa Castanhal 6,5
-Bruno Lima Sanlarem 4,6

@@ -1,7 +1,0 @@
-Nome Cldade Nota Faltas
-Hugo Pinto Sanlarém 9,5
-Gabriela Reis Bragança 6,5
-Diego Rocha Belem 5,0
-Elisa Matos Altamira 6,9 5
-João Alves Altamira 8,2 7
-Iris Costa Sanlarem 5,9 2

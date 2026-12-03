@@ -1,8 +1,9 @@
-Bumbu Kaidu Ayam 1 ss
-36000 38000
-Sub Total 38000
-* Discount (0 %)
-Tuna! 50000
-Kembalian 14000
-= TATA,
+36000
+
+Sub Total
+
+Discount (0 %)
+Tunai
+
+Kembalian
 

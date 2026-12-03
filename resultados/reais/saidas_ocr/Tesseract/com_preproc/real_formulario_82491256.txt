@@ -1,32 +1,45 @@
-CARE NAMES
-cout.
+CASE NAME:
+COURT:
 
-LORNLARD
-mriTUS:
+LORILLARD
+ENTITIES:
 
-DATE HD:
-DATE SENVED.
-CAE DIFE:
+DATE FILED:
 
-ELAINTINAS
-COLNSEL:
+DATE SERVED:
 
-LonnIARD
-CoUNAA:
+CASE TYPE:
 
-oc:
-TRIAL DATE
+PLAINTIFF'S
+COUNSEL:
 
-CARE POR
-Venga C Hetêneu ema Correls Rebiem + Reytestco Manha fue, e Hi
+LORILLARD
+COUNSEL:
 
-Rem Fruantoro Sugartos Cont No P9ITE
+JUDGE:
+TRIAL DATE:
 
-Lorttari Tebrcuo Company
-JA
+CASE FORM
 
-ama im
+Wanda G. Robinson and Carroll Robinson y. Raybestos-Manhattan, et al.
 
-FSTAS-ITA:
+San Francisco Superior Court - No. 996378
 
-656h20%6
+Lorillard Tobacco Company
+July 23, 1998
+August 3, 1998
+Asbestos
+Wartnick, Chaber, Harowitz, Smith& Tigerman
+Madelyn J. Chaber
+101 California Street, Suite 2200
+
+San Francisco, California 94111
+415/986-5566
+
+IGZL69S
+
+666h29h6
+
+|
+í
+}

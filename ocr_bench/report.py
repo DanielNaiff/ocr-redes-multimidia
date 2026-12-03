@@ -16,13 +16,12 @@ import pandas as pd  # noqa: E402
 from . import RAIZ, degrade  # noqa: E402
 
 # paleta categórica validada (ordem fixa por motor; a cor segue o motor em todos os gráficos)
-CORES = {"Tesseract": "#257de0", "RapidOCR": "#f47230", "EasyOCR": "#00b894"}
-EXTRA = ["#f2a600", "#ee7fac", "#008a17"]
+CORES = {"Tesseract": "#257de0", "RapidOCR": "#f47230", "EasyOCR": "#00b894", "TrOCR": "#f2a600"}
+EXTRA = ["#ee7fac", "#008a17", "#6a4ce2"]
 TXT, TXT2, GRADE, BASE = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 
 NOMES_TIPO = {
-    "impresso_limpo": "Impresso limpo", "digitalizado": "Digitalizado", "cupom_fiscal": "Cupom fiscal",
-    "tabela": "Tabela", "manuscrito": "Manuscrito", "foto_celular": "Foto de celular", "slide": "Slide/vídeo",
+    "formulario": "Formulário escaneado", "cupom_foto": "Foto de cupom", "manuscrito": "Manuscrito",
     "real_formulario": "Formulário escaneado (FUNSD)", "real_cupom_foto": "Foto de cupom (CORD)",
     "real_manuscrito": "Manuscrito real (IAM)",
 }
@@ -170,7 +169,7 @@ def graficos_exp2(t: dict, pasta: Path, motores) -> dict:
     for ax in axs[:, 0]:
         ax.set_ylabel("Acurácia de caracteres (%)")
     axs[0, 0].legend(loc="lower left")
-    fig.suptitle("Robustez: acurácia sob degradação crescente (documentos impressos)", x=0.01, ha="left",
+    fig.suptitle("Robustez: acurácia sob degradação crescente (formulários sintéticos limpos)", x=0.01, ha="left",
                  fontweight="bold", color=TXT)
     fig.tight_layout()
     return {"robustez": _salvar(fig, pasta, "fig6_robustez.png")}
@@ -195,7 +194,9 @@ def _tabela_html(df: pd.DataFrame, pct_cols=(), seg_cols=(), destacar_max=False,
             best = num.idxmin()
         cel = []
         for c, v in row.items():
-            if isinstance(v, (float, np.floating)):
+            if isinstance(v, (float, np.floating)) and np.isnan(v):
+                txt = "—"
+            elif isinstance(v, (float, np.floating)):
                 txt = f"{v * 100:.1f}%" if c in pct_cols or "*" in pct_cols else (
                     f"{v:.2f} s" if c in seg_cols or "*" in seg_cols else f"{v:.3f}")
             else:
@@ -226,7 +227,9 @@ details{margin:8px 0}summary{cursor:pointer;font-weight:600}
 
 def _destaques(t1, t2, motores) -> list[str]:
     d = []
-    r = t1["resumo"]
+    tb_all = t1["tipo_acuracia_char"]
+    gerais = [m for m in tb_all.columns if tb_all[m].notna().all()]  # motores aplicados a todos os tipos
+    r = t1["resumo"].loc[[m for m in t1["resumo"].index if m in gerais]]
     melhor = r["acuracia_char"].idxmax()
     rapido = r["tempo_ocr_s"].idxmin()
     d.append(f"Maior acurácia média de caracteres: <b>{melhor}</b> ({r.loc[melhor, 'acuracia_char'] * 100:.1f}%).")
@@ -234,6 +237,7 @@ def _destaques(t1, t2, motores) -> list[str]:
              + ", ".join(f"{m} {r.loc[m, 'tempo_ocr_s']:.2f} s" for m in r.index if m != rapido) + ".")
     tb = t1["tipo_acuracia_char"]
     for tipo, row in tb.iterrows():
+        row = row.dropna()
         d.append(f"{_nome_tipo(tipo)}: melhor motor <b>{row.idxmax()}</b> ({row.max() * 100:.1f}%), "
                  f"pior {row.idxmin()} ({row.min() * 100:.1f}%).")
     if "cer_sem_acento" in r:
@@ -323,6 +327,8 @@ EasyOCR/CRAFT+CRNN)? Um pré-processamento clássico de imagem compensa as degra
 <h2>Destaques</h2><ul>{''.join(f'<li>{x}</li>' for x in dest)}</ul>
 <h2>1. Configuração experimental</h2>
 <ul><li>{ndocs} documentos de {tiposn} tipos, gabarito conhecido. {origem_txt}</li>
+<li>O TrOCR é especialista em escrita à mão e só é aplicado aos manuscritos; suas médias gerais
+referem-se apenas a esse tipo.</li>
 <li>Motores: {', '.join(f"{m} (carga do modelo {amb.get('motores', {}).get(m, {}).get('tempo_carga_s', '?')} s)" for m in motores)}.</li>
 <li>Execução em CPU: {html.escape(amb.get('cpu', ''))} · {html.escape(amb.get('plataforma', ''))} · Python {amb.get('python', '')}.</li>
 <li>Tempo medido com <code>perf_counter</code> apenas na inferência, após aquecimento; carga do modelo medida à parte.</li>
@@ -345,17 +351,20 @@ recall = corretos/gabarito). Palavra: multiconjunto de tokens (precisão, recall
 """]
     if "preproc" in f1:
         secoes.append(f"""<h2>5. Efeito do pré-processamento</h2>
-<p>Pipeline: cinza → correção de iluminação → mediana 3×3 → deskew por perfil de projeção → Otsu.
+<p>Pipeline adaptativo e seletivo: se a imagem parece <b>foto</b> (menos de 60% de fundo claro) segue sem alteração;
+se é <b>scan</b>: estima a altura das letras e amplia até ~30 px, corrige iluminação, corrige inclinação (deskew),
+sem binarizar.
 Custo médio do pré-processamento: {t1['tempo_preproc'].mean():.3f} s/doc.</p>
 <div class='card'><img src='{_img64(f1['preproc'])}' alt='Efeito do pré-processamento'></div>
 {_tabela_html((t1['delta_preproc'] * 100).rename(index=_nome_tipo), idx_nome='Δ p.p. (com − sem)', destacar_max=True)}""")
     if t2:
         ind = t2["indice"].reset_index()
         ind["degradacao"] = ind["degradacao"].map(lambda d: degrade.NIVEIS[d]["rotulo"])
-        piv = ind.pivot_table(index="degradacao", columns="motor", values="auc_normalizada")[motores]
-        ret = ind.pivot_table(index="degradacao", columns="motor", values="retencao_nivel_max")[motores]
+        mr = [m for m in motores if m in set(ind.motor)]
+        piv = ind.pivot_table(index="degradacao", columns="motor", values="auc_normalizada")[mr]
+        ret = ind.pivot_table(index="degradacao", columns="motor", values="retencao_nivel_max")[mr]
         secoes.append(f"""<h2>6. Robustez</h2>
-<p>Documentos impressos limpos com 6 degradações em 5 níveis. <b>AUC normalizada</b> = média da acurácia nos 5 níveis ÷
+<p>Formulários sintéticos limpos (sem efeito de scanner) com 6 degradações em 5 níveis. <b>AUC normalizada</b> = média da acurácia nos 5 níveis ÷
 acurácia sem degradação (1,00 = imune). <b>Retenção</b> = acurácia no nível mais severo ÷ acurácia sem degradação.</p>
 <div class='card'><img src='{_img64(f2['robustez'])}' alt='Curvas de robustez'></div>
 <h3>AUC normalizada</h3>{_tabela_html(piv, idx_nome='Degradação', destacar_max=True)}
@@ -388,8 +397,8 @@ de palavra (multiconjunto) não.</li>
 <li>Documentos em inglês/indonésio, enquanto o Tesseract usa o modelo de português e o EasyOCR o leitor <code>pt</code>.</li>"""
     else:
         lim = """<h2>8. Limitações</h2><ul>
-<li>Documentos majoritariamente sintéticos: controlam o gabarito e as degradações, mas não cobrem toda a variabilidade real
-(ver o relatório de documentos reais em <code>resultados/reais/</code>).</li>
+<li>Documentos sintéticos: controlam o gabarito e as degradações, mas não cobrem toda a variabilidade real
+(ver o relatório de documentos reais em <code>resultados/reais/</code>, com os mesmos três tipos).</li>
 <li>“Manuscrito” é simulado com fontes cursivas; escrita à mão real tende a ser bem mais difícil.</li>"""
     secoes.append(lim + """
 <li>Execução somente em CPU; motores de deep learning ganham muito com GPU.</li>

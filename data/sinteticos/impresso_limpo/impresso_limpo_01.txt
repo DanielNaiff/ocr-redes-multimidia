@@ -1,5 +1,0 @@
-Mensagens de voz e chamadas de vídeo exigem baixa latência para soarem naturais. O
-reconhecimento óptico de caracteres converte imagens de texto em dados editáveis. O
-certificado será emitido somente após a confirmação da frequência mínima.
-A latência é o tempo que um pacote leva para ir da origem até o destino. A qualidade de
-experiência considera a percepção do usuário sobre o serviço.

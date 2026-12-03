@@ -1,5 +1,5 @@
-A compressão com PUdas descarta informações menos
-relevantes para à vusão humana. Codecs modernos
+A compressão com P40 descarta informações menos
+relevantes para à visio humana. Codecs modernos
 reduzem o tamanho dos arquivos sem perola
-perceptível de qualidade. À transmissão de vídeo pela
+perceptível de qualidade. A transmissão de vídeo pela
 Internet depende da Largura de banda disponível.

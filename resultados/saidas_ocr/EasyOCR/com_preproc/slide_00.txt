@@ -1,8 +1,0 @@
-Reconhecimento de Texto
-índice de acertos aumentou depois que as imagens passaram por
-binarização.
-Os pesquisadores compararam três algoritmos em condições diferentes de
-ruido.
-Câmeras de segurança enviam imagens para servidores na nuvem em
-tempo real.
-Fonte: material didático da disciplina

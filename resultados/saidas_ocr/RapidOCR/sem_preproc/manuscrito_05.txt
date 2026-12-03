@@ -1,4 +1,4 @@
-sinal anal6gico é amostrado e quantizade durante o processo de
-digitalizacao. O protocolo HTTP adaptativo ajusta a qualidade
-conforme as condicoes da rede. Uma boa iluminacao melhora muito 0
-resultado da leitura automatica de documentos.
+sinal analógico é amostrado e quantizado durante o processo de
+digitalização. O protocolo HttP adaptativo ajusta a qualidade
+conforme as condições da rede. Uma boa iluminação melhora muito o
+resultado da leitura automática de documentos.

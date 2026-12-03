@@ -1,9 +1,0 @@
-Nome Cidade Nota Faltas
-Fábio Nunes Marabá 6,0 2
-Bruno Lima Castanhal 5,1 9
-Hugo Pinto Ananindeua 9,2 3
-Íris Costa Santarém 7,3 11
-Ana Souza Altamira 6,5 1
-Diego Rocha Bragança 8,9 8
-João Alves Ananindeua 9,3 4
-Carla Dias Altamira 4,2 5

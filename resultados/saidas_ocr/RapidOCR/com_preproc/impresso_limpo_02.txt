@@ -1,4 +1,0 @@
-Cameras de seguranca enviam imagens para servidores na nuvem em tempo real. Uma
-boa iluminacao melhora muito o resultado da leitura automatica de documentos.
-A qualidade de experiencia considera a percepcao do usuario sobre o servico. ()
-reconhecimento optico de caracteres converte imagens de texto em dados editaveis.

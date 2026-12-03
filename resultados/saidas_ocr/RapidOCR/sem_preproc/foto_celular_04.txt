@@ -1,5 +1,0 @@
-Oreconhecimento optico de caracteres converte imagens de texto em dados
-editaveis.As notas fiscais eletronicas simplificaram a contabilidade das pequenas empresas.
-A latencia é o tempo que um pacote leva para ir da origem ate o destino. Sistemas
-multimidia combinam texto,audio,imagem evideo em uma unica aplicacao.
-Inteligencia artificial e usada para indexar e legendar videos automaticamente.

@@ -5,70 +5,71 @@
 
 | motor     |   acuracia_char |   precisao_char |   recall_char |   precisao_palavra |   recall_palavra |   f1_palavra |    wer |    cer |   cer_sem_acento |   tempo_ocr_s |   tempo_mediano_s |   chars_por_s |
 |:----------|----------------:|----------------:|--------------:|-------------------:|-----------------:|-------------:|-------:|-------:|-----------------:|--------------:|------------------:|--------------:|
-| EasyOCR   |          0.6187 |          0.7009 |        0.6616 |             0.3015 |           0.2795 |       0.2878 | 0.8227 | 0.3813 |           0.3564 |        3.0806 |            1.632  |       94.6575 |
-| RapidOCR  |          0.7205 |          0.8544 |        0.7462 |             0.4542 |           0.3755 |       0.4066 | 0.6533 | 0.2795 |           0.2722 |        1.069  |            0.6958 |      272.769  |
-| Tesseract |          0.4293 |          0.5468 |        0.4758 |             0.3127 |           0.2789 |       0.2885 | 0.8288 | 0.5784 |           0.5594 |        0.4493 |            0.3155 |      649.058  |
+| EasyOCR   |          0.6187 |          0.7009 |        0.6616 |             0.3015 |           0.2795 |       0.2878 | 0.8227 | 0.3813 |           0.3564 |        2.6044 |            1.1834 |      111.966  |
+| RapidOCR  |          0.7998 |          0.8887 |        0.8298 |             0.6382 |           0.6224 |       0.6277 | 0.4306 | 0.2002 |           0.1956 |        0.7802 |            0.5734 |      373.727  |
+| Tesseract |          0.4778 |          0.6513 |        0.5255 |             0.3652 |           0.3216 |       0.3338 | 0.7889 | 0.5303 |           0.5088 |        0.7187 |            0.5927 |      405.713  |
+| TrOCR     |          0.957  |          0.9662 |        0.9644 |             0.9121 |           0.9061 |       0.909  | 0.0939 | 0.043  |           0.0369 |        2.0536 |            1.9706 |       20.9874 |
 
 ## tipo_acuracia_char
 
-| tipo            |   EasyOCR |   RapidOCR |   Tesseract |
-|:----------------|----------:|-----------:|------------:|
-| real_formulario |    0.8003 |     0.8636 |      0.6773 |
-| real_cupom_foto |    0.6586 |     0.8499 |      0.2673 |
-| real_manuscrito |    0.508  |     0.5843 |      0.3862 |
+| tipo            |   EasyOCR |   RapidOCR |   Tesseract |   TrOCR |
+|:----------------|----------:|-----------:|------------:|--------:|
+| real_formulario |    0.8003 |     0.9227 |      0.6871 | nan     |
+| real_cupom_foto |    0.6586 |     0.8268 |      0.3561 | nan     |
+| real_manuscrito |    0.508  |     0.7249 |      0.434  |   0.957 |
 
 ## tipo_f1_palavra
 
-| tipo            |   EasyOCR |   RapidOCR |   Tesseract |
-|:----------------|----------:|-----------:|------------:|
-| real_formulario |    0.567  |     0.5578 |      0.6263 |
-| real_cupom_foto |    0.3963 |     0.6886 |      0.2845 |
-| real_manuscrito |    0.094  |     0.1899 |      0.1217 |
+| tipo            |   EasyOCR |   RapidOCR |   Tesseract |   TrOCR |
+|:----------------|----------:|-----------:|------------:|--------:|
+| real_formulario |    0.567  |     0.8561 |      0.6659 | nan     |
+| real_cupom_foto |    0.3963 |     0.7452 |      0.3482 | nan     |
+| real_manuscrito |    0.094  |     0.4547 |      0.1606 |   0.909 |
 
 ## tipo_precisao_palavra
 
-| tipo            |   EasyOCR |   RapidOCR |   Tesseract |
-|:----------------|----------:|-----------:|------------:|
-| real_formulario |    0.6176 |     0.6691 |      0.6989 |
-| real_cupom_foto |    0.404  |     0.7229 |      0.3096 |
-| real_manuscrito |    0.0922 |     0.2125 |      0.1212 |
+| tipo            |   EasyOCR |   RapidOCR |   Tesseract |    TrOCR |
+|:----------------|----------:|-----------:|------------:|---------:|
+| real_formulario |    0.6176 |     0.8587 |      0.7413 | nan      |
+| real_cupom_foto |    0.404  |     0.7358 |      0.4002 | nan      |
+| real_manuscrito |    0.0922 |     0.4791 |      0.1596 |   0.9121 |
 
 ## tipo_recall_palavra
 
-| tipo            |   EasyOCR |   RapidOCR |   Tesseract |
-|:----------------|----------:|-----------:|------------:|
-| real_formulario |    0.5273 |     0.4881 |      0.5824 |
-| real_cupom_foto |    0.3986 |     0.6623 |      0.2869 |
-| real_manuscrito |    0.0961 |     0.1758 |      0.1231 |
+| tipo            |   EasyOCR |   RapidOCR |   Tesseract |    TrOCR |
+|:----------------|----------:|-----------:|------------:|---------:|
+| real_formulario |    0.5273 |     0.8538 |      0.6207 | nan      |
+| real_cupom_foto |    0.3986 |     0.7597 |      0.3407 | nan      |
+| real_manuscrito |    0.0961 |     0.4381 |      0.1624 |   0.9061 |
 
 ## tipo_cer_sem_acento
 
-| tipo            |   EasyOCR |   RapidOCR |   Tesseract |
-|:----------------|----------:|-----------:|------------:|
-| real_formulario |    0.1849 |     0.1351 |      0.3131 |
-| real_cupom_foto |    0.2905 |     0.1462 |      0.7612 |
-| real_manuscrito |    0.4752 |     0.4037 |      0.5816 |
+| tipo            |   EasyOCR |   RapidOCR |   Tesseract |    TrOCR |
+|:----------------|----------:|-----------:|------------:|---------:|
+| real_formulario |    0.1849 |     0.0764 |      0.3044 | nan      |
+| real_cupom_foto |    0.2905 |     0.1722 |      0.6635 | nan      |
+| real_manuscrito |    0.4752 |     0.267  |      0.5337 |   0.0369 |
 
 ## tipo_tempo_ocr_s
 
-| tipo            |   EasyOCR |   RapidOCR |   Tesseract |
-|:----------------|----------:|-----------:|------------:|
-| real_formulario |    6.032  |     2.3676 |      0.6812 |
-| real_cupom_foto |    4.3958 |     0.6901 |      0.5808 |
-| real_manuscrito |    0.9473 |     0.6092 |      0.2675 |
+| tipo            |   EasyOCR |   RapidOCR |   Tesseract |    TrOCR |
+|:----------------|----------:|-----------:|------------:|---------:|
+| real_formulario |    5.5676 |     1.4662 |      0.9586 | nan      |
+| real_cupom_foto |    3.3756 |     0.5506 |      0.9578 | nan      |
+| real_manuscrito |    0.7372 |     0.5521 |      0.4792 |   2.0536 |
 
 ## delta_preproc
 
-| tipo            |   EasyOCR |   RapidOCR |   Tesseract |
-|:----------------|----------:|-----------:|------------:|
-| real_formulario |   -0.6036 |    -0.558  |     -0.3856 |
-| real_cupom_foto |   -0.1747 |    -0.1983 |     -0.0093 |
-| real_manuscrito |   -0.0383 |    -0.1014 |      0.0497 |
+| tipo            |   EasyOCR |   RapidOCR |   Tesseract |    TrOCR |
+|:----------------|----------:|-----------:|------------:|---------:|
+| real_formulario |    0.05   |    -0.0031 |     -0.0457 | nan      |
+| real_cupom_foto |    0      |     0      |      0      | nan      |
+| real_manuscrito |   -0.0051 |    -0.0377 |      0.0642 |  -0.0009 |
 
 ## tempo_preproc
 
 | tipo            |   tempo_preproc_s |
 |:----------------|------------------:|
-| real_cupom_foto |            0.086  |
-| real_formulario |            0.1098 |
-| real_manuscrito |            0.0144 |
+| real_cupom_foto |            0.0041 |
+| real_formulario |            0.1401 |
+| real_manuscrito |            0.0196 |

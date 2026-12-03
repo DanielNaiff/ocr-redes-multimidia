@@ -1,4 +1,4 @@
-sinal analógico amnostrado quattIzado durante Processo de
-digitallzação. Protocolo #TTP adaptativo ajusta 9 qualidadc
-colforme as condições da rcdc. Umna boa ilumninação mncllnora MMito 0
-restiltado da lcitura atomiática de doctentos
+sinal analógico é amostrado e quantizado durante 0 Processo de
+digitalização. 0 protocolo HTTP adaptativo ajusta 0 qualidade
+conforme as condições da rede Uma boa iluminação melhora muito 0
+resultado da leitura automá+ica de documentos.
