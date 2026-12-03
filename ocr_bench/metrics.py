@@ -1,23 +1,4 @@
-"""Métricas de avaliação de OCR.
-
-Todas as métricas comparam o texto reconhecido (hipótese) com o gabarito
-(ground truth) depois de normalizar espaços em branco (quebras de linha e
-múltiplos espaços viram um único espaço), pois a ordem de leitura/linhas não é
-o foco da comparação.
-
-Nível de caractere (alinhamento de Levenshtein):
-    S = substituições, D = deleções, I = inserções, N = len(gabarito)
-    corretos  = N - S - D
-    CER       = (S + D + I) / N
-    acurácia  = max(0, 1 - CER)
-    precisão  = corretos / len(hipótese)   -> quanto do que o OCR produziu está certo
-    recall    = corretos / N               -> quanto do gabarito o OCR recuperou
-
-Nível de palavra (multiconjunto de tokens, sem pontuação nas bordas):
-    precisão = |gab ∩ hip| / |hip|,  recall = |gab ∩ hip| / |gab|,  F1 harmônica
-    WER      = distância de edição entre as sequências de palavras / nº palavras do gabarito
-"""
-from __future__ import annotations
+"""Métricas de avaliação de OCR em nível de caractere e de palavra."""
 
 import re
 import string
@@ -49,6 +30,8 @@ def tokens(texto: str) -> list[str]:
 
 def metricas_caractere(gab: str, hip: str) -> dict:
     gab, hip = normalizar(gab), normalizar(hip)
+    if not gab and not hip:
+        return {"cer": 0.0, "acuracia_char": 1.0, "precisao_char": 1.0, "recall_char": 1.0}
     n = max(len(gab), 1)
     ops = Levenshtein.editops(gab, hip)
     s = sum(1 for o in ops if o.tag == "replace")
@@ -66,6 +49,8 @@ def metricas_caractere(gab: str, hip: str) -> dict:
 
 def metricas_palavra(gab: str, hip: str) -> dict:
     tg, th = tokens(gab), tokens(hip)
+    if not tg and not th:
+        return {"precisao_palavra": 1.0, "recall_palavra": 1.0, "f1_palavra": 1.0, "wer": 0.0}
     inter = sum((Counter(tg) & Counter(th)).values())
     p = inter / len(th) if th else 0.0
     r = inter / len(tg) if tg else 0.0
@@ -76,7 +61,7 @@ def metricas_palavra(gab: str, hip: str) -> dict:
 
 def avaliar(gab: str, hip: str) -> dict:
     m = {**metricas_caractere(gab, hip), **metricas_palavra(gab, hip)}
-    # CER insensível a acentos e caixa: separa erro de "leitura" de erro de diacrítico
+    # Separa erros de acentuação e caixa de erros de leitura de caractere
     m["cer_sem_acento"] = metricas_caractere(
         remover_acentos(gab).lower(), remover_acentos(hip).lower()
     )["cer"]

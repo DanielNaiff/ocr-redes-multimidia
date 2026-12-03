@@ -1,22 +1,11 @@
-"""Adaptadores uniformes para os motores de OCR comparados.
+"""Adaptadores para os motores de OCR comparados no benchmark.
 
-- Tesseract 5 (LSTM)          -> OCR "clássico": análise de layout + LSTM por linha
-- RapidOCR (PaddleOCR / ONNX) -> deep learning: detector DBNet + reconhecedor PP-OCRv5 latino
-- EasyOCR (PyTorch)           -> deep learning: detector CRAFT + reconhecedor CRNN
-- TrOCR (Transformer)         -> especialista em escrita à mão: detector DBNet (linhas) +
-                                 reconhecedor encoder-decoder Transformer (Microsoft, treinado no IAM)
-
-Todos recebem uma imagem BGR (numpy) e devolvem texto em ordem de leitura.
-Os modelos são carregados de forma preguiçosa (lazy) e o tempo de carga é medido
-separadamente do tempo de inferência.
-
-Configuração v2 (otimizada; a v1 está no histórico do git):
-- Tesseract: idiomas por+eng; se a análise automática de layout (psm 3) não encontrar texto,
-  repete com psm 6 (bloco único) - corrige saídas vazias em fotos.
-- RapidOCR: reconhecedor PP-OCRv5 *latino* (reconhece acentos do português) no lugar do chinês/inglês.
-- EasyOCR: leitores pt+en.
+Motores suportados:
+- Tesseract (LSTM, clássico)
+- RapidOCR (DBNet + PP-OCRv5 latino via ONNX)
+- EasyOCR (CRAFT + CRNN em PyTorch)
+- TrOCR (detector DBNet + Transformer encoder-decoder para manuscritos)
 """
-from __future__ import annotations
 
 import os
 import re
@@ -34,8 +23,7 @@ MODELOS = RAIZ / "modelos"
 
 
 def _sem_ca_invalido():
-    """Algumas máquinas têm CURL_CA_BUNDLE/REQUESTS_CA_BUNDLE apontando para arquivo inexistente,
-    o que quebra downloads de modelos; remove essas variáveis só neste processo."""
+    """Remove variáveis de certificado SSL quando apontam para arquivo inexistente."""
     for v in ("CURL_CA_BUNDLE", "REQUESTS_CA_BUNDLE", "SSL_CERT_FILE"):
         if v in os.environ and not Path(os.environ[v]).exists():
             os.environ.pop(v)
@@ -58,33 +46,46 @@ def _tesseract_exe() -> str | None:
 
 
 def _agrupar_linhas(itens: list[tuple[np.ndarray, str]]) -> list[list[tuple]]:
-    """Agrupa caixas em linhas pelo centro vertical; cada item -> (yc, altura, x0, x1, y0, y1, texto)."""
+    """Agrupa caixas de texto em linhas pelo centro vertical."""
     caixas = []
     for box, txt in itens:
         b = np.asarray(box, dtype=float).reshape(-1, 2)
         y0, y1 = b[:, 1].min(), b[:, 1].max()
-        caixas.append(((y0 + y1) / 2, y1 - y0, b[:, 0].min(), b[:, 0].max(), y0, y1, txt))
+        x0, x1 = b[:, 0].min(), b[:, 0].max()
+        yc = (y0 + y1) / 2
+        altura = y1 - y0
+        caixas.append((yc, altura, x0, x1, y0, y1, txt))
+
     caixas.sort(key=lambda c: c[0])
     alt_med = float(np.median([c[1] for c in caixas])) or 1.0
+
     linhas: list[list] = []
-    for c in caixas:
-        if linhas and abs(c[0] - linhas[-1][0][0]) < 0.5 * alt_med:
-            linhas[-1].append(c)
+    for caixa in caixas:
+        if linhas and abs(caixa[0] - linhas[-1][0][0]) < 0.5 * alt_med:
+            linhas[-1].append(caixa)
         else:
-            linhas.append([c])
-    return [sorted(l, key=lambda c: c[2]) for l in linhas]
+            linhas.append([caixa])
+
+    ordenadas = []
+    for linha in linhas:
+        ordenadas.append(sorted(linha, key=lambda c: c[2]))
+    return ordenadas
 
 
 def _ordenar_em_linhas(itens: list[tuple[np.ndarray, str]]) -> str:
-    """Ordem de leitura: linhas de cima para baixo, caixas da esquerda para a direita."""
+    """Ordena o texto reconhecido de cima para baixo e da esquerda para a direita."""
     if not itens:
         return ""
-    return "\n".join(" ".join(c[6] for c in l) for l in _agrupar_linhas(itens))
+    linhas_texto = []
+    for linha in _agrupar_linhas(itens):
+        palavras = [caixa[6] for caixa in linha]
+        linhas_texto.append(" ".join(palavras))
+    return "\n".join(linhas_texto)
 
 
 class Motor:
     nome = "base"
-    tipos: tuple[str, ...] | None = None  # None = aplica a todos os tipos de documento
+    tipos: tuple[str, ...] | None = None
 
     def __init__(self):
         self._carregado = False
@@ -105,10 +106,10 @@ class Motor:
         self.carregar()
         return self._reconhecer(img_bgr)
 
-    def _carregar(self):  # pragma: no cover - interface
+    def _carregar(self):
         raise NotImplementedError
 
-    def _reconhecer(self, img):  # pragma: no cover - interface
+    def _reconhecer(self, img):
         raise NotImplementedError
 
 
@@ -117,20 +118,26 @@ class Tesseract(Motor):
 
     def __init__(self, idioma: str = "por+eng", psm: int = 3, psm_reserva: int = 6):
         super().__init__()
-        self.idioma, self.psm, self.psm_reserva = idioma, psm, psm_reserva
+        self.idioma = idioma
+        self.psm = psm
+        self.psm_reserva = psm_reserva
 
     def _carregar(self):
-        # Chamada direta ao executável (imagem via stdin, texto via stdout).
-        # Obs.: o tempo medido inclui criar o processo (~dezenas de ms).
         self._exe = _tesseract_exe()
+        if not self._exe:
+            raise RuntimeError("Executavel do Tesseract nao encontrado no PATH.")
         self._args = ["-l", self.idioma, "--oem", "1"]
         local = RAIZ / "tessdata"
         if all((local / f"{i}.traineddata").exists() for i in self.idioma.split("+")):
             self._args += ["--tessdata-dir", str(local)]
 
     def _rodar(self, png: bytes, psm: int) -> str:
-        r = subprocess.run([self._exe, "stdin", "stdout", *self._args, "--psm", str(psm)], input=png,
-                           capture_output=True, check=True)
+        r = subprocess.run(
+            [self._exe, "stdin", "stdout", *self._args, "--psm", str(psm)],
+            input=png,
+            capture_output=True,
+            check=True,
+        )
         return r.stdout.decode("utf-8", errors="replace")
 
     def _reconhecer(self, img):
@@ -138,7 +145,7 @@ class Tesseract(Motor):
 
         png = cv2.imencode(".png", img)[1].tobytes()
         texto = self._rodar(png, self.psm)
-        # psm 3 depende da análise de layout; em fotos ela pode não achar nenhum bloco de texto
+        # Em fotos, psm 3 pode falhar na análise de layout e retornar saída vazia
         if self.psm_reserva and sum(c.isalnum() for c in texto) < 10:
             texto = self._rodar(png, self.psm_reserva)
         return texto
@@ -156,22 +163,25 @@ class RapidOCR(Motor):
         from rapidocr_onnxruntime import RapidOCR as _R
 
         if self.latino:
-            rec = _baixar(f"{self._BASE}/onnx/PP-OCRv5/rec/latin_PP-OCRv5_rec_mobile.onnx",
-                          MODELOS / "paddle" / "latin_rec.onnx")
-            keys = _baixar(f"{self._BASE}/paddle/PP-OCRv5/rec/latin_PP-OCRv5_rec_mobile/ppocrv5_latin_dict.txt",
-                           MODELOS / "paddle" / "latin_dict.txt")
+            rec = _baixar(
+                f"{self._BASE}/onnx/PP-OCRv5/rec/latin_PP-OCRv5_rec_mobile.onnx",
+                MODELOS / "paddle" / "latin_rec.onnx",
+            )
+            keys = _baixar(
+                f"{self._BASE}/paddle/PP-OCRv5/rec/latin_PP-OCRv5_rec_mobile/ppocrv5_latin_dict.txt",
+                MODELOS / "paddle" / "latin_dict.txt",
+            )
             self._eng = _R(rec_model_path=str(rec), rec_keys_path=str(keys))
         else:
             self._eng = _R()
 
     def _reconhecer(self, img):
-        # use_cls=False: o classificador de orientação 0/180° do PP-OCR invertia linhas
-        # corretas de texto em português (perda de linhas inteiras); documentos não chegam invertidos.
+        # use_cls=False evita inversões indevidas de linhas em texto latino
         res, _ = self._eng(img, use_cls=False)
         return _ordenar_em_linhas([(r[0], r[1]) for r in (res or [])])
 
     def detectar(self, img) -> list:
-        """Só a etapa de detecção (DBNet): caixas de texto, usada pelo TrOCR."""
+        """Executa apenas a detecção de caixas de texto (DBNet)."""
         self.carregar()
         res, _ = self._eng(img, use_cls=False, use_rec=False)
         return list(res) if res is not None else []
@@ -182,7 +192,8 @@ class EasyOCR(Motor):
 
     def __init__(self, idiomas=("pt", "en"), gpu: bool = False):
         super().__init__()
-        self.idiomas, self.gpu = list(idiomas), gpu
+        self.idiomas = list(idiomas)
+        self.gpu = gpu
 
     def _carregar(self):
         import easyocr
@@ -197,8 +208,7 @@ class EasyOCR(Motor):
 
 
 def destokenizar(t: str) -> str:
-    """O TrOCR foi treinado no IAM, cujo texto separa pontuação por espaços ('song , a');
-    devolve o texto como é escrito."""
+    """Remove espaços extras antes de pontuação gerados pela tokenização do IAM."""
     t = re.sub(r" ([,.;:?!)])", r"\1", t)
     t = re.sub(r"\( ", "(", t)
     t = re.sub(r" '(s|t|ll|re|ve|d|m)\b", r"'\1", t)
@@ -207,14 +217,15 @@ def destokenizar(t: str) -> str:
 
 
 class TrOCR(Motor):
-    """Pipeline híbrido para manuscritos: DBNet localiza as linhas, TrOCR reconhece cada linha."""
+    """Pipeline para manuscritos: DBNet localiza as linhas e TrOCR reconhece cada linha."""
 
     nome = "TrOCR"
     tipos = ("manuscrito",)
 
-    def __init__(self, modelo: str = "microsoft/trocr-base-handwritten"):
+    def __init__(self, modelo: str = "microsoft/trocr-base-handwritten", detector: RapidOCR | None = None):
         super().__init__()
         self.modelo = modelo
+        self._det = detector
 
     def _carregar(self):
         os.environ.setdefault("HF_HOME", str(MODELOS / "hf"))
@@ -225,22 +236,32 @@ class TrOCR(Motor):
         self._torch = torch
         self._proc = TrOCRProcessor.from_pretrained(self.modelo)
         self._mod = VisionEncoderDecoderModel.from_pretrained(self.modelo).eval()
-        self._det = RapidOCR()
+        if self._det is None:
+            self._det = RapidOCR(latino=False)
 
     def _linhas(self, img) -> list[np.ndarray]:
         h, w = img.shape[:2]
-        if h < 200 or w / h > 6:  # já é uma única linha (ex.: IAM)
+        if h < 200 or w / h > 6:  # imagem já recortada em uma única linha (ex.: IAM)
             return [img]
         caixas = self._det.detectar(img)
         if not caixas:
             return [img]
+
+        itens_vazios = [(c, "") for c in caixas]
         recortes = []
-        for linha in _agrupar_linhas([(c, "") for c in caixas]):
-            x0, x1 = min(c[2] for c in linha), max(c[3] for c in linha)
-            y0, y1 = min(c[4] for c in linha), max(c[5] for c in linha)
-            m = 0.15 * (y1 - y0)
-            recortes.append(img[int(max(0, y0 - m)):int(min(h, y1 + m)), int(max(0, x0 - m)):int(min(w, x1 + m))])
-        return [r for r in recortes if r.size]
+        for linha in _agrupar_linhas(itens_vazios):
+            x0 = min(c[2] for c in linha)
+            x1 = max(c[3] for c in linha)
+            y0 = min(c[4] for c in linha)
+            y1 = max(c[5] for c in linha)
+            margem = 0.15 * (y1 - y0)
+            recorte = img[
+                int(max(0, y0 - margem)):int(min(h, y1 + margem)),
+                int(max(0, x0 - margem)):int(min(w, x1 + margem)),
+            ]
+            if recorte.size:
+                recortes.append(recorte)
+        return recortes
 
     def _reconhecer(self, img):
         import cv2
@@ -258,7 +279,7 @@ TODOS = {"Tesseract": Tesseract, "RapidOCR": RapidOCR, "EasyOCR": EasyOCR, "TrOC
 
 
 def disponiveis() -> list[str]:
-    """Motores cujas dependências estão instaladas."""
+    """Lista os motores cujas dependências estão disponíveis no ambiente."""
     ok = ["Tesseract"] if _tesseract_exe() else []
     for nome, mod in (("RapidOCR", "rapidocr_onnxruntime"), ("EasyOCR", "easyocr"), ("TrOCR", "transformers")):
         try:
@@ -269,5 +290,5 @@ def disponiveis() -> list[str]:
     return ok
 
 
-def criar(nome: str) -> Motor:
-    return TODOS[nome]()
+def criar(nome: str, **kwargs) -> Motor:
+    return TODOS[nome](**kwargs)

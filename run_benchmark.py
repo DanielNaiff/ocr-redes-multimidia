@@ -1,17 +1,11 @@
-"""Executa os experimentos do trabalho de OCR e gera relatório + gráficos.
-
-Experimento 1 (tipos de documento):
-    motores x tipos de documento x {sem, com pré-processamento}
-Experimento 2 (robustez):
-    motores x 6 degradações x 5 níveis, sobre formulários sintéticos limpos
+"""Executa os experimentos do benchmark de OCR e gera relatórios e gráficos.
 
 Uso:
-    python run_benchmark.py                    # completo (padrão: 8 docs/tipo)
-    python run_benchmark.py --rapido           # 2 docs/tipo, 2 docs na robustez (teste)
+    python run_benchmark.py
+    python run_benchmark.py --rapido
     python run_benchmark.py --motores Tesseract RapidOCR --sem-robustez
-    python run_benchmark.py --so-relatorio     # refaz só gráficos/HTML a partir dos CSVs
+    python run_benchmark.py --so-relatorio
 """
-from __future__ import annotations
 
 import argparse
 import json
@@ -41,31 +35,40 @@ def experimento_tipos(docs, motores, com_preproc, pasta_saidas):
     linhas = []
     total = sum(m.aplicavel(d["tipo"]) for d in docs for m in motores) * (2 if com_preproc else 1)
     k, t_ini = 0, time.perf_counter()
+    gab = pasta_saidas / "_gabarito"
+    gab.mkdir(parents=True, exist_ok=True)
+
     for d in docs:
+        (gab / f"{d['id']}.txt").write_text(d["gabarito"], encoding="utf-8")
         img = cv2.imread(d["imagem"])
         t0 = time.perf_counter()
         info_pp: dict = {}
         img_pp = preprocess.preprocessar(img, info_pp) if com_preproc else None
         t_pp = time.perf_counter() - t0
+
         for pp in ([False, True] if com_preproc else [False]):
             entrada = img_pp if pp else img
             for m in motores:
-                if not m.aplicavel(d["tipo"]):  # ex.: TrOCR só em manuscritos
+                if not m.aplicavel(d["tipo"]):
                     continue
                 texto, dt = _rodar(m, entrada)
                 k += 1
-                # gabarito todo em maiúsculas (convenção do SROIE): compara sem diferenciar caixa
                 r = metrics.avaliar(d["gabarito"], texto.upper() if d.get("maiusculas") else texto)
-                linhas.append({"id": d["id"], "tipo": d["tipo"], "motor": m.nome, "preproc": pp,
-                               "tempo_ocr_s": dt, "tempo_preproc_s": t_pp if pp else 0.0,
-                               "tempo_total_s": dt + (t_pp if pp else 0.0),
-                               "n_chars_gabarito": len(metrics.normalizar(d["gabarito"])),
-                               "largura": img.shape[1], "altura": img.shape[0],
-                               "modo_preproc": info_pp.get("modo", "") if pp else "",
-                               "escala_preproc": info_pp.get("escala", 1.0) if pp else 1.0, **r})
-                gab = pasta_saidas / "_gabarito"
-                gab.mkdir(parents=True, exist_ok=True)
-                (gab / f"{d['id']}.txt").write_text(d["gabarito"], encoding="utf-8")
+                linhas.append({
+                    "id": d["id"],
+                    "tipo": d["tipo"],
+                    "motor": m.nome,
+                    "preproc": pp,
+                    "tempo_ocr_s": dt,
+                    "tempo_preproc_s": t_pp if pp else 0.0,
+                    "tempo_total_s": dt + (t_pp if pp else 0.0),
+                    "n_chars_gabarito": len(metrics.normalizar(d["gabarito"])),
+                    "largura": img.shape[1],
+                    "altura": img.shape[0],
+                    "modo_preproc": info_pp.get("modo", "") if pp else "",
+                    "escala_preproc": info_pp.get("escala", 1.0) if pp else 1.0,
+                    **r,
+                })
                 out = pasta_saidas / m.nome / ("com_preproc" if pp else "sem_preproc")
                 out.mkdir(parents=True, exist_ok=True)
                 (out / f"{d['id']}.txt").write_text(texto, encoding="utf-8")
@@ -81,23 +84,37 @@ def experimento_robustez(docs, motores):
     motores = [m for m in motores if any(m.aplicavel(d["tipo"]) for d in docs)]
     total = len(docs) * len(motores) * (1 + len(tipos_deg) * 4)
     k, t_ini = 0, time.perf_counter()
+
     for d in docs:
         img = cv2.imread(d["imagem"])
         for m in motores:
-            # nível 0 (sem degradação) é comum a todas as degradações: roda uma vez
             texto, dt = _rodar(m, img)
             k += 1
             base = metrics.avaliar(d["gabarito"], texto)
             for tdeg in tipos_deg:
-                linhas.append({"id": d["id"], "motor": m.nome, "degradacao": tdeg, "nivel": 0,
-                               "valor": degrade.NIVEIS[tdeg]["valores"][0], "tempo_ocr_s": dt, **base})
+                linhas.append({
+                    "id": d["id"],
+                    "motor": m.nome,
+                    "degradacao": tdeg,
+                    "nivel": 0,
+                    "valor": degrade.NIVEIS[tdeg]["valores"][0],
+                    "tempo_ocr_s": dt,
+                    **base,
+                })
             for tdeg in tipos_deg:
                 for nivel in range(1, 5):
                     img_d, valor = degrade.aplicar(img, tdeg, nivel)
                     texto, dt = _rodar(m, img_d)
                     k += 1
-                    linhas.append({"id": d["id"], "motor": m.nome, "degradacao": tdeg, "nivel": nivel,
-                                   "valor": valor, "tempo_ocr_s": dt, **metrics.avaliar(d["gabarito"], texto)})
+                    linhas.append({
+                        "id": d["id"],
+                        "motor": m.nome,
+                        "degradacao": tdeg,
+                        "nivel": nivel,
+                        "valor": valor,
+                        "tempo_ocr_s": dt,
+                        **metrics.avaliar(d["gabarito"], texto),
+                    })
                     if k % 20 == 0 or k == total:
                         el = time.perf_counter() - t_ini
                         _log(f"[exp2] {k}/{total}  ~{el / k * (total - k) / 60:.1f} min restantes")
@@ -113,10 +130,8 @@ def main():
     ap.add_argument("--sem-robustez", action="store_true")
     ap.add_argument("--rapido", action="store_true")
     ap.add_argument("--so-relatorio", action="store_true")
-    ap.add_argument("--so-reais", action="store_true",
-                    help="roda só os documentos de data/reais (padrão de saída: resultados/reais)")
-    ap.add_argument("--com-reais", action="store_true",
-                    help="inclui os documentos de data/reais junto com os sintéticos")
+    ap.add_argument("--so-reais", action="store_true", help="roda só os documentos de data/reais")
+    ap.add_argument("--com-reais", action="store_true", help="inclui documentos de data/reais junto com os sintéticos")
     ap.add_argument("--semente", type=int, default=42)
     ap.add_argument("--saida", default=None, help="padrão: resultados (ou resultados/reais com --so-reais)")
     a = ap.parse_args()
@@ -144,21 +159,30 @@ def main():
         sys.exit("Nenhum documento real em data/reais. Rode antes: python scripts/baixar_reais.py")
     docs += reais
     if a.so_reais:
-        a.sem_robustez = True  # robustez usa os impressos sintéticos (degradação controlada)
+        a.sem_robustez = True
 
-    motores = []
-    for n in nomes:
-        m = engines.criar(n)
+    instancias = {}
+    ordem_carga = sorted(nomes, key=lambda n: 0 if n == "RapidOCR" else 1)
+    for n in ordem_carga:
+        kwargs = {"detector": instancias["RapidOCR"]} if n == "TrOCR" and "RapidOCR" in instancias else {}
+        m = engines.criar(n, **kwargs)
         m.carregar()
-        m.reconhecer(np.full((64, 256, 3), 255, np.uint8))  # aquecimento (warm-up), fora da medição
+        m.reconhecer(np.full((64, 256, 3), 255, np.uint8))  # aquecimento fora da medição
         _log(f"{n}: modelo carregado em {m.tempo_carga:.2f}s")
-        motores.append(m)
+        instancias[n] = m
+    motores = [instancias[n] for n in nomes]
 
-    info = {"data": time.strftime("%Y-%m-%d %H:%M"), "python": sys.version.split()[0],
-            "plataforma": platform.platform(), "cpu": platform.processor(),
-            "motores": {m.nome: {"tempo_carga_s": round(m.tempo_carga, 3)} for m in motores},
-            "n_por_tipo": a.n_por_tipo, "docs_robustez": a.docs_robustez, "semente": a.semente,
-            "origem": "reais" if a.so_reais else ("sinteticos+reais" if reais else "sinteticos")}
+    info = {
+        "data": time.strftime("%Y-%m-%d %H:%M"),
+        "python": sys.version.split()[0],
+        "plataforma": platform.platform(),
+        "cpu": platform.processor(),
+        "motores": {m.nome: {"tempo_carga_s": round(m.tempo_carga, 3)} for m in motores},
+        "n_por_tipo": a.n_por_tipo,
+        "docs_robustez": a.docs_robustez,
+        "semente": a.semente,
+        "origem": "reais" if a.so_reais else ("sinteticos+reais" if reais else "sinteticos"),
+    }
 
     df1 = experimento_tipos(docs, motores, not a.sem_preproc, saida / "saidas_ocr")
     df1.to_csv(saida / "exp1_tipos.csv", index=False, encoding="utf-8")
