@@ -23,6 +23,8 @@ TXT, TXT2, GRADE, BASE = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 NOMES_TIPO = {
     "impresso_limpo": "Impresso limpo", "digitalizado": "Digitalizado", "cupom_fiscal": "Cupom fiscal",
     "tabela": "Tabela", "manuscrito": "Manuscrito", "foto_celular": "Foto de celular", "slide": "Slide/vídeo",
+    "real_formulario": "Formulário escaneado (FUNSD)", "real_cupom_foto": "Foto de cupom (CORD)",
+    "real_manuscrito": "Manuscrito real (IAM)",
 }
 METRICAS = {
     "acuracia_char": "Acurácia (caractere)", "precisao_char": "Precisão (caractere)", "recall_char": "Recall (caractere)",
@@ -300,11 +302,18 @@ def gerar(pasta: Path):
         columns={**METRICAS, "wer": "WER", "cer_sem_acento": "CER s/ acento", "tempo_ocr_s": "Tempo médio",
                  "tempo_mediano_s": "Tempo mediano"})
 
+    so_reais = amb.get("origem") == "reais"
+    origem_txt = (
+        "Documentos <b>reais</b> de conjuntos públicos com transcrição oficial: FUNSD (formulários escaneados), "
+        "CORD (fotos de celular de cupons) e IAM (linhas manuscritas). Textos em inglês/indonésio; "
+        "motores com a mesma configuração do experimento sintético (Tesseract com modelo <code>por</code>)."
+        if so_reais else f"Documentos sintéticos ({amb.get('n_por_tipo', '?')} por tipo).")
+
     def ptab(k, **kw):
         return _tabela_html(t1[k].rename(index=_nome_tipo), idx_nome="Tipo", **kw)
 
     secoes = [f"""
-<h1>OCR e IA no processamento de documentos multimídia</h1>
+<h1>OCR e IA no processamento de documentos multimídia{' — documentos reais' if so_reais else ''}</h1>
 <p class='sub'>Redes Multimídia (EN05228) · UFPA · Tema 14 · gerado em {amb.get('data', '')}</p>
 <div class='card'><b>Pergunta de investigação.</b> Como o tipo de documento (impresso, digitalizado, cupom,
 tabela, manuscrito, foto, slide) e degradações típicas de captura afetam a acurácia, a precisão, o recall e o
@@ -313,7 +322,7 @@ EasyOCR/CRAFT+CRNN)? Um pré-processamento clássico de imagem compensa as degra
 <div class='kpis'>{kpis}</div>
 <h2>Destaques</h2><ul>{''.join(f'<li>{x}</li>' for x in dest)}</ul>
 <h2>1. Configuração experimental</h2>
-<ul><li>{ndocs} documentos de {tiposn} tipos ({amb.get('n_por_tipo', '?')} por tipo sintético), gabarito conhecido.</li>
+<ul><li>{ndocs} documentos de {tiposn} tipos, gabarito conhecido. {origem_txt}</li>
 <li>Motores: {', '.join(f"{m} (carga do modelo {amb.get('motores', {}).get(m, {}).get('tempo_carga_s', '?')} s)" for m in motores)}.</li>
 <li>Execução em CPU: {html.escape(amb.get('cpu', ''))} · {html.escape(amb.get('plataforma', ''))} · Python {amb.get('python', '')}.</li>
 <li>Tempo medido com <code>perf_counter</code> apenas na inferência, após aquecimento; carga do modelo medida à parte.</li>
@@ -357,7 +366,9 @@ acurácia sem degradação (1,00 = imune). <b>Retenção</b> = acurácia no nív
     pasta_saidas = pasta / "saidas_ocr"
     for tipo in t1["tipo_acuracia_char"].index:
         did = df1[df1.tipo == tipo].id.iloc[0]
-        gt_p = next((RAIZ / "data").rglob(f"{did}.txt"), None)
+        gt_p = pasta_saidas / "_gabarito" / f"{did}.txt"
+        if not gt_p.exists():
+            gt_p = next((RAIZ / "data").rglob(f"{did}.txt"), None)
         gt = gt_p.read_text(encoding="utf-8") if gt_p else ""
         cols = [f"<div><b>Gabarito</b><pre>{html.escape(gt[:500])}</pre></div>"]
         for m in motores:
@@ -367,10 +378,20 @@ acurácia sem degradação (1,00 = imune). <b>Retenção</b> = acurácia no nív
                 cols.append(f"<div><b>{m}</b> · {acc * 100:.1f}%<pre>{html.escape(p.read_text(encoding='utf-8')[:500])}</pre></div>")
         ex.append(f"<details><summary>{_nome_tipo(tipo)} — {did}</summary><div class='ex'>{''.join(cols)}</div></details>")
     secoes.append("<h2>7. Exemplos de saída</h2>" + "".join(ex))
-    secoes.append("""<h2>8. Limitações</h2><ul>
+    if so_reais:
+        lim = """<h2>8. Limitações</h2><ul>
+<li>O gabarito dos conjuntos reais não cobre todo o texto visível (CORD borra dados pessoais e não anota marcas d'água;
+FUNSD não anota alguns trechos). Texto lido corretamente mas fora do gabarito conta como erro: a <b>precisão</b> fica
+subestimada e o <b>recall</b> é a métrica mais confiável aqui.</li>
+<li>Em formulários a ordem de leitura é ambígua (colunas, campos); métricas de caractere penalizam ordem diferente, as
+de palavra (multiconjunto) não.</li>
+<li>Documentos em inglês/indonésio, enquanto o Tesseract usa o modelo de português e o EasyOCR o leitor <code>pt</code>.</li>"""
+    else:
+        lim = """<h2>8. Limitações</h2><ul>
 <li>Documentos majoritariamente sintéticos: controlam o gabarito e as degradações, mas não cobrem toda a variabilidade real
-(adicione imagens reais em <code>data/reais/&lt;tipo&gt;/</code> com transcrição em .txt).</li>
-<li>“Manuscrito” é simulado com fontes cursivas; escrita à mão real tende a ser bem mais difícil.</li>
+(ver o relatório de documentos reais em <code>resultados/reais/</code>).</li>
+<li>“Manuscrito” é simulado com fontes cursivas; escrita à mão real tende a ser bem mais difícil.</li>"""
+    secoes.append(lim + """
 <li>Execução somente em CPU; motores de deep learning ganham muito com GPU.</li>
 <li>O tempo do Tesseract inclui a criação de um processo por imagem (~dezenas de ms).</li>
 <li>Métricas ignoram layout/ordem de leitura além da sequência de linhas.</li></ul>""")

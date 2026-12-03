@@ -57,6 +57,9 @@ def experimento_tipos(docs, motores, com_preproc, pasta_saidas):
                                "tempo_total_s": dt + (t_pp if pp else 0.0),
                                "n_chars_gabarito": len(metrics.normalizar(d["gabarito"])),
                                "largura": img.shape[1], "altura": img.shape[0], **r})
+                gab = pasta_saidas / "_gabarito"
+                gab.mkdir(parents=True, exist_ok=True)
+                (gab / f"{d['id']}.txt").write_text(d["gabarito"], encoding="utf-8")
                 out = pasta_saidas / m.nome / ("com_preproc" if pp else "sem_preproc")
                 out.mkdir(parents=True, exist_ok=True)
                 (out / f"{d['id']}.txt").write_text(texto, encoding="utf-8")
@@ -103,11 +106,17 @@ def main():
     ap.add_argument("--sem-robustez", action="store_true")
     ap.add_argument("--rapido", action="store_true")
     ap.add_argument("--so-relatorio", action="store_true")
+    ap.add_argument("--so-reais", action="store_true",
+                    help="roda só os documentos de data/reais (padrão de saída: resultados/reais)")
+    ap.add_argument("--com-reais", action="store_true",
+                    help="inclui os documentos de data/reais junto com os sintéticos")
     ap.add_argument("--semente", type=int, default=42)
-    ap.add_argument("--saida", default=str(RAIZ / "resultados"))
+    ap.add_argument("--saida", default=None, help="padrão: resultados (ou resultados/reais com --so-reais)")
     a = ap.parse_args()
     if a.rapido:
         a.n_por_tipo, a.docs_robustez = 2, 2
+    if a.saida is None:
+        a.saida = str(RAIZ / "resultados" / "reais") if a.so_reais else str(RAIZ / "resultados")
 
     saida = Path(a.saida)
     saida.mkdir(parents=True, exist_ok=True)
@@ -117,12 +126,18 @@ def main():
 
     nomes = a.motores or engines.disponiveis()
     _log(f"Motores: {nomes}")
-    _log(f"Gerando dataset sintético ({a.n_por_tipo} por tipo)...")
-    docs = generator.gerar_dataset(RAIZ / "data" / "sinteticos", a.n_por_tipo, a.semente)
-    reais = generator.carregar_reais(RAIZ / "data" / "reais")
+    docs = []
+    if not a.so_reais:
+        _log(f"Gerando dataset sintético ({a.n_por_tipo} por tipo)...")
+        docs = generator.gerar_dataset(RAIZ / "data" / "sinteticos", a.n_por_tipo, a.semente)
+    reais = generator.carregar_reais(RAIZ / "data" / "reais") if (a.so_reais or a.com_reais) else []
     if reais:
         _log(f"+ {len(reais)} documentos reais em data/reais")
+    elif a.so_reais:
+        sys.exit("Nenhum documento real em data/reais. Rode antes: python scripts/baixar_reais.py")
     docs += reais
+    if a.so_reais:
+        a.sem_robustez = True  # robustez usa os impressos sintéticos (degradação controlada)
 
     motores = []
     for n in nomes:
@@ -135,7 +150,8 @@ def main():
     info = {"data": time.strftime("%Y-%m-%d %H:%M"), "python": sys.version.split()[0],
             "plataforma": platform.platform(), "cpu": platform.processor(),
             "motores": {m.nome: {"tempo_carga_s": round(m.tempo_carga, 3)} for m in motores},
-            "n_por_tipo": a.n_por_tipo, "docs_robustez": a.docs_robustez, "semente": a.semente}
+            "n_por_tipo": a.n_por_tipo, "docs_robustez": a.docs_robustez, "semente": a.semente,
+            "origem": "reais" if a.so_reais else ("sinteticos+reais" if reais else "sinteticos")}
 
     df1 = experimento_tipos(docs, motores, not a.sem_preproc, saida / "saidas_ocr")
     df1.to_csv(saida / "exp1_tipos.csv", index=False, encoding="utf-8")

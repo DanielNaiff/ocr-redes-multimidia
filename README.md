@@ -18,10 +18,12 @@ ocr_bench/
   metrics.py     CER, acurácia, precisão/recall (caractere e palavra), F1, WER
   report.py      tabelas, gráficos PNG e relatório HTML
 run_benchmark.py executa os experimentos
+scripts/baixar_reais.py  baixa documentos reais públicos (FUNSD, CORD, IAM) com gabarito
 app.py           demonstração interativa (Streamlit) para a apresentação
 data/sinteticos/ dataset gerado (png + txt de gabarito)
-data/reais/      (opcional) suas fotos/scans reais + transcrição .txt
+data/reais/      documentos reais (baixados pelo script e/ou suas fotos + transcrição .txt)
 resultados/      CSVs, gráficos (graficos/), tabelas (tabelas/), relatorio.html, RESUMO.md
+resultados/reais/ os mesmos resultados para os documentos reais
 tessdata/        modelo de português do Tesseract (por.traineddata)
 ```
 
@@ -96,6 +98,8 @@ Se ativar o ambiente virtual antes (`.venv\Scripts\activate`), dá para omitir o
 | `--so-relatorio` | — | só regenera relatório/gráficos a partir dos CSVs |
 | `--semente N` | 42 | semente do gerador (mesma semente = mesmos documentos) |
 | `--saida PASTA` | `resultados` | pasta onde salvar os resultados |
+| `--so-reais` | — | roda só os documentos de `data/reais` (saída em `resultados/reais`) |
+| `--com-reais` | — | inclui os documentos de `data/reais` junto com os sintéticos |
 
 ### 3. Demonstração ao vivo (apresentação)
 
@@ -123,11 +127,30 @@ Troque `Tesseract` por `RapidOCR` ou `EasyOCR`. Se os acentos aparecerem quebrad
 - `resultados\graficos\`: figuras PNG para o artigo
 - `resultados\exp1_tipos.csv` e `resultados\exp2_robustez.csv`: dados brutos de cada execução
 - `resultados\saidas_ocr\`: texto reconhecido por motor e documento
+- `resultados\reais\`: a mesma estrutura para os documentos reais
 
-### Documentos reais (recomendado para o artigo)
+### 6. Benchmark com documentos reais
 
-Coloque imagens em `data/reais/<tipo>/` (ex.: `data/reais/cupom/foto1.jpg`) com a transcrição exata em
-`foto1.txt`. Elas entram automaticamente no experimento 1 como tipo `real_<tipo>`.
+```powershell
+# Baixa e prepara os documentos reais (~320 MB de download, só na primeira vez)
+.venv\Scripts\python scripts\baixar_reais.py
+
+# Escolher quantos de cada conjunto (padrão: 15 formulários, 15 cupons, 30 linhas manuscritas)
+.venv\Scripts\python scripts\baixar_reais.py --n-form 20 --n-cupom 20 --n-manuscrito 50
+
+# Roda o benchmark só nos documentos reais (~10 min) -> resultados\reais\
+.venv\Scripts\python run_benchmark.py --so-reais
+
+# Só refazer o relatório dos reais
+.venv\Scripts\python run_benchmark.py --so-relatorio --saida resultados\reais
+```
+
+Para usar **fotos de vocês** (ex.: documentos em português): coloque as imagens em `data/reais/<tipo>/`
+(ex.: `data/reais/cupom/foto1.jpg`) com a transcrição exata em `foto1.txt` e rode `--so-reais`. Cada
+subpasta vira um tipo `real_<tipo>` no relatório.
+
+As imagens dos conjuntos públicos não são versionadas neste repositório (licenças de uso acadêmico); o script
+as baixa das fontes oficiais.
 
 ## Resultados
 
@@ -233,6 +256,85 @@ Entre parênteses, a retenção no nível mais severo.
 - **RapidOCR** é o mais robusto (quase imune a rotação e ruído). O F1 de palavras é baixo porque o modelo padrão
   do PP-OCR não reconhece a maioria dos acentos do português: ignorando acentos, o CER cai de 7,2% para 4,2%.
 - **Pré-processamento** não é universalmente benéfico. Deve ser escolhido conforme o tipo de documento.
+
+## Resultados com documentos reais
+
+60 documentos reais de conjuntos públicos com transcrição oficial, nos mesmos 3 motores e com a mesma
+configuração. Relatório completo em [`resultados/reais/relatorio.html`](resultados/reais/relatorio.html) e
+tabelas em [`resultados/reais/RESUMO.md`](resultados/reais/RESUMO.md).
+
+| Tipo | Conjunto | Qtd. | O que é |
+|---|---|---|---|
+| Formulário escaneado | FUNSD (Jaume et al., 2019) | 15 | formulários reais escaneados, ruidosos, texto pequeno |
+| Foto de cupom | CORD v2 (Park et al., 2019) | 15 | fotos de celular de cupons fiscais reais |
+| Manuscrito real | IAM (Marti & Bunke, 2002) | 30 | linhas escritas à mão por pessoas diferentes |
+
+### Resultado geral (sem pré-processamento)
+
+| Motor | Acurácia (caractere) | Precisão (caractere) | Recall (caractere) | Precisão (palavra) | Recall (palavra) | F1 (palavra) | Tempo médio | Tempo mediano |
+|---|---|---|---|---|---|---|---|---|
+| RapidOCR | **72,1%** | **85,4%** | **74,6%** | **45,4%** | **37,5%** | **40,7%** | 1,07 s | 0,70 s |
+| EasyOCR | 61,9% | 70,1% | 66,2% | 30,2% | 28,0% | 28,8% | 3,08 s | 1,63 s |
+| Tesseract | 42,9% | 54,7% | 47,6% | 31,3% | 27,9% | 28,9% | **0,45 s** | **0,32 s** |
+
+![Métricas médias por motor - documentos reais](resultados/reais/graficos/fig1_resumo_motores.png)
+
+### Por tipo de documento
+
+| Tipo | Métrica | Tesseract | RapidOCR | EasyOCR |
+|---|---|---|---|---|
+| Formulário escaneado | Acurácia (caractere) | 67,7% | **86,4%** | 80,0% |
+| | Recall (caractere) | 73,9% | **88,6%** | 82,3% |
+| | F1 (palavra) | **62,6%** | 55,8% | 56,7% |
+| | Tempo | **0,68 s** | 2,37 s | 6,03 s |
+| Foto de cupom | Acurácia (caractere) | 26,7% | **85,0%** | 65,9% |
+| | Recall (caractere) | 34,5% | **91,8%** | 76,0% |
+| | F1 (palavra) | 28,4% | **68,9%** | 39,6% |
+| | Tempo | **0,58 s** | 0,69 s | 4,40 s |
+| Manuscrito real | Acurácia (caractere) | 38,6% | **58,4%** | 50,8% |
+| | Recall (caractere) | 41,0% | **59,0%** | 53,2% |
+| | F1 (palavra) | 12,2% | **19,0%** | 9,4% |
+| | Tempo | **0,27 s** | 0,61 s | 0,95 s |
+
+![Acurácia por tipo - documentos reais](resultados/reais/graficos/fig2_acuracia_por_tipo.png)
+
+![F1 por tipo - documentos reais](resultados/reais/graficos/fig3_f1_por_tipo.png)
+
+### Efeito do pré-processamento (Δ acurácia, pontos percentuais)
+
+| Tipo | Tesseract | RapidOCR | EasyOCR |
+|---|---|---|---|
+| Formulário escaneado | −38,6 | −55,8 | −60,4 |
+| Foto de cupom | −0,9 | −19,8 | −17,5 |
+| Manuscrito real | **+5,0** | −10,1 | −3,8 |
+
+![Efeito do pré-processamento - documentos reais](resultados/reais/graficos/fig5_efeito_preproc.png)
+
+### Comparação sintético × real e conclusões
+
+| Motor | Acurácia sintéticos | Acurácia reais | Queda |
+|---|---|---|---|
+| Tesseract | 93,5% | 42,9% | −50,6 p.p. |
+| EasyOCR | 96,0% | 61,9% | −34,1 p.p. |
+| RapidOCR | 92,8% | 72,1% | −20,7 p.p. |
+
+- **O desempenho cai muito com documentos reais**, e o ranking se inverte: o RapidOCR, último nos sintéticos,
+  é o melhor nos reais. A maior robustez que ele mostrou no experimento de degradação se confirmou na prática.
+  Nos reais ele também não sofre com acentos, porque os textos estão em inglês.
+- **O Tesseract não encontrou texto em 8 das 15 fotos de cupom.** A análise automática de layout (`--psm 3`) não
+  detecta blocos de texto em fotos com fundo, marca d'água e perspectiva, e a saída fica vazia. Com `--psm 6`
+  (bloco único) ele lê parte do texto. Isso mostra a dependência do OCR clássico da etapa de segmentação, enquanto os
+  modelos de deep learning usam um detector de texto treinado.
+- **Escrita à mão real continua difícil para todos** (F1 de palavras ≤ 19%). Nenhum dos motores foi treinado
+  para manuscrito, e as fontes cursivas do experimento sintético subestimaram muito a dificuldade.
+- **O pré-processamento prejudicou quase tudo nos reais.** Nos formulários (754 px de largura, letras de 6–8 px), o
+  filtro de mediana e a binarização apagam e fundem os traços. O pipeline foi calibrado para texto maior e
+  precisaria se adaptar à resolução do documento.
+- **Ressalva sobre a precisão:** os gabaritos públicos não cobrem todo o texto visível (o CORD borra dados pessoais e
+  não anota a marca d'água; o FUNSD omite alguns trechos). Texto lido corretamente mas fora do gabarito conta como
+  erro, então a precisão fica subestimada e o **recall é a métrica mais confiável** nesses documentos.
+- **Idioma:** os documentos estão em inglês (e indonésio no CORD), enquanto o Tesseract usa o modelo de português e o
+  EasyOCR o leitor `pt`. A configuração foi mantida igual à do experimento sintético para a comparação ser justa.
 
 ## Metodologia das métricas
 

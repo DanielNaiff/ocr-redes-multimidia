@@ -1,0 +1,14 @@
+CHAMBE
+
+(1) 24,008
+
+SPLIT E
+ln JELLY CL 4,008
+SUB foda 28,000
+TOTAL SA 3 28.000
+TOTAL ThslS '
+CASH 100,000
+712.000
+
+queue Not 102
+

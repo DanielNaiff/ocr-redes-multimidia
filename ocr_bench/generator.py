@@ -338,7 +338,8 @@ def carregar_reais(pasta: Path) -> list[dict]:
         if img.suffix.lower() in {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"}:
             gt = img.with_suffix(".txt")
             if gt.exists():
-                tipo = "real_" + (img.parent.name if img.parent != pasta else "outros")
+                nome_pasta = img.parent.name if img.parent != pasta else "outros"
+                tipo = nome_pasta if nome_pasta.startswith("real_") else "real_" + nome_pasta
                 itens.append({"id": f"{tipo}_{img.stem}", "tipo": tipo, "imagem": str(img),
                               "gabarito": gt.read_text(encoding="utf-8")})
     return itens

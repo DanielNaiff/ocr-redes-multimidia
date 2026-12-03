@@ -1,0 +1,8 @@
+rei:
+
+SUB TOA
+HA
+
+(6 11000
+
+00x TENS

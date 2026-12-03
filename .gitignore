@@ -2,6 +2,11 @@
 __pycache__/
 *.pyc
 modelos/
-resultados_*/
+resultados_teste/
 *.log
 .streamlit/
+data/cache/
+data/reais/real_formulario/
+data/reais/real_cupom_foto/
+data/reais/real_manuscrito/
+resultados/reais/saidas_ocr/_gabarito/
