@@ -1,0 +1,7 @@
+Nome Cidade Nota Faltas
+Hugo Pinto Santarem 9,5 9
+Gabriela Reis Braganca 6,5 0
+Diego Rocha Belém 5,0 7
+ElisaMatos Altamira 6.9 5
+Joao Alves Altamira 8,2 7
+iris Costa Santarem 5.9 2

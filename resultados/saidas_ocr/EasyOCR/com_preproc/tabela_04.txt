@@ -1,0 +1,9 @@
+Nome Cldade Nota Faltas
+Marcos Teles Marabà 9,8
+Diego Rocha Ananindeua 7,6
+Elisa Matos Belem 8,2 2
+João Alves Bragança 9,4 9
+Lúcia Mendes Sanlarem 9,5 12
+Hugo Pinto Sanlarem 9,5 10
+Bruno Lima Sanlarem 9,4 3
+Fábio Nunes Castanhal 8,3 5

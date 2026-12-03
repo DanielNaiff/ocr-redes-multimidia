@@ -1,0 +1,5 @@
+Mensagens de voz e chamadas de video exigem baixa latencia para soarem naturais. O
+reconhecimento optico de caracteres converte imagens de texto em dados editaveis. O
+certificado sera emitido somente apos a confirmacao da frequencia minima.
+A latencia é o tempo que um pacote leva para ir da origem até o destino. A qualidade de
+experiencia considera a percepcao do usuario sobre o servico.

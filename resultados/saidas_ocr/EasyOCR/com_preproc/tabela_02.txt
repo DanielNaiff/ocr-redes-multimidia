@@ -1,0 +1,9 @@
+Nome Cldade Nota Faltas
+Fabio Nunes Marabà 6,0 2
+Bruno Lima Castanhal 5,1 9
+Hugo Pinto Ananindeua 9,2 3
+Iris Costa Sanlarem 7,3 11
+Ana Souza Altamira 6,5
+Diego Rocha Bragança 8,9 8
+João Alves Ananindeua 9,3
+Carla Dias Altamira 4,2

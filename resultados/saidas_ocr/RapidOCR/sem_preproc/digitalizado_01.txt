@@ -1,0 +1,7 @@
+Codecs modernos reduzem o tamanho dos arquivos sem perda perceptivel de :
+qualidade. O indice de acertos aumentou depois que as imagens passaram por 
+binarizacao. Na Amazonia, a conectividade ainda é um desafio para muitas
+comunidades ribeirimhas.
+O sinal analogico é amostrado e quantizado durante o processo de digitalizacao.
+ O reeonhecimento-optico de caracteres converte imagens de texto em dados
+ editaveis.

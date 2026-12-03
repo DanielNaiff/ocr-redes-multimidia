@@ -1,0 +1,4 @@
+relevantes para a visao humana. Codecs modernos
+reduzem o tamanho dos arauivos sem perda
+perceptivel de gualidade. A transmissao de video peia
+internet depende da largura de banda disponivel.

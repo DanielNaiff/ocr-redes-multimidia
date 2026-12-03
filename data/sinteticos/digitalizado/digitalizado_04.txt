@@ -1,0 +1,5 @@
+Belém recebeu visitantes de várias regiões durante o festival de inverno. O índice
+de acertos aumentou depois que as imagens passaram por binarização.
+Cada página do acervo foi fotografada com resolução de trezentos pontos por
+polegada. O sinal analógico é amostrado e quantizado durante o processo de
+digitalização.

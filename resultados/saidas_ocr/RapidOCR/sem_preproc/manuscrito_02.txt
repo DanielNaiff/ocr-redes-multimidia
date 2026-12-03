@@ -1,0 +1,4 @@
+relevantes para a visao hmana. Codecs modernos
+reduzem o tamanho dos arquivos sem perda
+perceptivel de gualidade. A transmissao de video pela
+Intervet depende da largura de banoda disponivel.

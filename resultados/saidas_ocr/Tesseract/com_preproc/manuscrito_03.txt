@@ -1,0 +1,5 @@
+A latência É o tempo que um pacote leva para 4 da
+origem até o estimo. O sinal analógico é amostrado e
+quantizado rante o processo de digitalização. O
+aluno deve entregar o relatório final até à próxima
+sexto feira, ds dezoito horas.

@@ -1,0 +1,8 @@
+Redes de Distribuição
+A transmissão de vídeo pela Internet depende da largura de banda
+disponível.
+Inteligência artificial é usada para indexar e legendar videos
+automaticamente
+Os pesquisadores compararam três algoritmos em condiçães diferentes de
+ruido.
+Fonte: material didático da disciplina

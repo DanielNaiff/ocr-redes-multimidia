@@ -1,0 +1,7 @@
+Nome Cidade Nota Faltas
+João Alves Altamira 5,1
+Bruno Lima Marabá 4,5 8
+Diego Rocha Marabá 6,6
+Hugo Pinto Belém 9,9 11
+Carla Dias Ananindeua 5,6 10
+Marcos Teles Ananindeua 5,7 12

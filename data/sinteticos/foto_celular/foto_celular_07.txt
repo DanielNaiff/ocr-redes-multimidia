@@ -1,0 +1,7 @@
+O jitter representa a variação do atraso entre pacotes consecutivos. Os
+pesquisadores compararam três algoritmos em condições diferentes de
+ruído. Inteligência artificial é usada para indexar e legendar vídeos
+automaticamente.
+Uma boa iluminação melhora muito o resultado da leitura automática de
+documentos. O protocolo HTTP adaptativo ajusta a qualidade conforme as
+condições da rede.

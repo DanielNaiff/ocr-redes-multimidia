@@ -1,0 +1,5 @@
+0 jitter representa a variação do atraso entre pacotes consecutivos. Sistemas multimídia
+combinam texto, áudio, imagem e vídeo em uma única aplicação. Codecs modernos
+reduzem 0 tamanho dos arquivos sem perda perceptível de qualidade.
+A qualidade de experiência considera a percepção do usuário sobre 0 serviço. 0 protocolo
+HTTP adaptativo ajusta a qualidade conforme as condições da rede.

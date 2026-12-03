@@ -1,0 +1,8 @@
+Nome Cidade Nota Faltas
+Bruno Lima Ananindeua 9,6 1
+João Alves Belém 9,1 4
+Marcos Teles Castanhal 8,6 6
+Carla Dias Altamira 8,5 6
+Lúcia Mendes Santarém 6,4 2
+Elisa Matos Altamira 8,3 12
+

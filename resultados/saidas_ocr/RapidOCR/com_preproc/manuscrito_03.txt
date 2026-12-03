@@ -1,0 +1,4 @@
+A latencia é o tempo que um pacote lera para ir da
+origem ate o destino. O sinal aralbgico é amoyfrado e
+aluno deve entregar o relatorio final ate a proxima
+sexta-feira, as dezoito horas.

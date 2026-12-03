@@ -1,0 +1,6 @@
+O aluno deve entregar o relatorio final ate a proxima sexta-feira, as dezoito horas.
+Os pesquisadores compararam tres algoritmos em condicoes diferentes de ruido.
+A uniyersidade publicou o edital com as datas de inscricao'e os criterios de
+selecao.
+ O sinal analogico é amostrado e quantizado durante o processo de digitalizacao.
+O indice de acertos.aumentou depois que as imagens passaram por binarizacao.

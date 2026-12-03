@@ -1,0 +1,5 @@
+A compressão com PUdas descarta informações menos
+relevantes para à vusão humana. Codecs modernos
+reduzem o tamanho dos arquivos sem perola
+perceptível de qualidade. À transmissão de vídeo pela
+Internet depende da Largura de banda disponível.

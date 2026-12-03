@@ -1,0 +1,5 @@
+A compressão com PErdos descarta informações menos
+relevontes para à visão humana. Codecs modernos
+reduzem o tmanho dos arquivos tm perda
+perceptível de qualidade. À transmissão de vídeo pela
+Internet depende da Largura de banda disponível.

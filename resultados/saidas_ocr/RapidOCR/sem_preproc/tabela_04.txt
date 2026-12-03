@@ -1,0 +1,9 @@
+Nome Cidade Nota Faltas
+Marcos Teles Maraba 9,8 8
+Diego Rocha Ananindeua 7,6 7
+Elisa Matos Belém 8,2 2
+Joao Alves Braganca 9,4 9
+Lucia Mendes Santarem 9,5 12
+Hugo Pinto Santarem 9,5 10
+Bruno Lima Santarem 9,4 3
+Fabio Nunes Castanhal 8,3 5

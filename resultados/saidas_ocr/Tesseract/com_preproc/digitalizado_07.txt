@@ -1,0 +1,8 @@
+A latência é o tempo que um-pacote teva para ir da origem até o destino. Redes de
+distribuição de conteúdo aproximam os dados dos usuários finais. Na Amazônia, a
+conectividade ainda é um desafio para muitas comunidades ribeirinhas.
+
+* Codecs modernos reduzem o tamanho dos arquivos sem perda perceptível de
+qualidade. Sistemas multimídia combinam texto, áudio, irnagem e vídeo em uma única
++ aplicação. O-reconhecimento óptico de caracteres converte imagens de texto em dados
+editáveis.
