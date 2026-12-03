@@ -113,7 +113,8 @@ lado a lado, com tempo e métricas. O dataset precisa ter sido gerado antes (qua
 .venv\Scripts\python -c "import cv2; from ocr_bench import engines; print(engines.criar('Tesseract').reconhecer(cv2.imread('minha_foto.jpg')))"
 ```
 
-Troque `Tesseract` por `RapidOCR` ou `EasyOCR`.
+Troque `Tesseract` por `RapidOCR` ou `EasyOCR`. Se os acentos aparecerem quebrados no terminal (ex.: `Jo�o`),
+é só a codificação do console: rode antes `$env:PYTHONIOENCODING="utf-8"` (PowerShell).
 
 ### 5. Ver os resultados
 
