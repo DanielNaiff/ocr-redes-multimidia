@@ -1,5 +1,5 @@
 {
- "data": "2026-12-03 00:25",
+ "data": "2026-12-03 07:16",
  "python": "3.11.4",
  "plataforma": "Windows-10-10.0.26300-SP0",
  "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
@@ -8,13 +8,13 @@
    "tempo_carga_s": 0.013
   },
   "RapidOCR": {
-   "tempo_carga_s": 0.235
+   "tempo_carga_s": 0.249
   },
   "EasyOCR": {
-   "tempo_carga_s": 1.983
+   "tempo_carga_s": 2.12
   },
   "TrOCR": {
-   "tempo_carga_s": 4.455
+   "tempo_carga_s": 4.954
   }
  },
  "n_por_tipo": 8,

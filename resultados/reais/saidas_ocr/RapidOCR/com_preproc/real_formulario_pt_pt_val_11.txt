@@ -1,0 +1,42 @@
+FORMULÁRIO 3 – FICHA INDIVIDUAL DE INVESTIGAÇÃO DE DTA
+UNIDADE NOTIFICANTE: centro de saúde DATA: 5/ 8 /2019SE:35642110
+DADOS DO CASO:
+Nome do paciente:_Luis R Dias
+Data do nascimento: _24_9 /19871dade:_33_Sexo:_masculino
+Nome do município de residência: _Porto Alegre
+Bairro:_ Jardim São Paulo
+Endereço:_Rua Dona Leonor 151
+Ponto de referência: edifício azul Telefone: (51) 6265-4917
+1. REFEIÇÃO SUSPEITA:
+Data da ingestão:_7 /9 /2018 Hora da ingestão: _7:00 am
+Local da ingestão: _casa Endereço:_ Rua Dona Leonor 151
+Município: _Porto Alegre Ponto de referência:_edifício azul
+2. ALIMENTOS CONSUMIDOS NA REFEIÇÃO SUSPEITA:
+batata banana
+cebora maçã
+cenoura pão
+3. CONDIÇÃO CLÍNICA ( )doente (√)não doente
+Se doente, preencher os seguintes campos:
+4. INÍCIO DOS SINTOMAS: Data_7 9/2018Hora:2h
+5. SINAIS E SINTOMAS () Náusea ( ) Febre
+( ) Vômito ( ) Cefaléia
+( ) Cólica ( ) Outros Especificar:
+( ) Diarréia
+6. RECEBEU ATENDIMENTO MÉDICO ( Sim ( )Não Onde:
+7. HOSPITALIZADO (v) Sim ( ) Não Onde:
+8. EXAMES LABORATORIAIS: ()Sim ( )Não
+Material : () Sangue Data da coleta: 8 /9 / 2018 Fez uso de antibióticos antes da
+( )Fezes coleta (V)Sim ( )Não
+( ) Vômito
+( ) Outro Especificar:. Data do envio ao laboratório:
+8 /9 /2018
+9. RESULTADO:
+Data do resultado:_8 /9 /2018
+10. CONCLUSÃO:
+Evolução:_ sim
+Caso de DTA (V) confirmado ( ) descartado Especificar outro diagnóstico:
+Se confirmado: ( laboratorial
+()clínico epidemiológico
+11. ACOMPANHAMENTO DO CASO/OBSERVAÇÃO: tudo é normal
+Investigador:_ Nuno Rodrigues_Unidade de saúde:_centro de saúde _Fone:_21) 5380-6371
+Município: Porto Alegre RegionalRio Grande do SulData da investigação: 8/9 /_2018

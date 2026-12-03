@@ -1,0 +1,50 @@
+12
+PROGRAMA NACIONAL DE CONTROLE DA DENGUE - PNCD Controle Digitação
+RESUMO SEMANAL DO SERVIÇO ANTIVETORIAL 456002019
+S S
+02 Município 03 Código e nome da localidade 04 Zona
+Embraer S.A. 7899 São Paulo sul
+05 Categ. localid.06 Tipo 07 Ciclo/ano 08 Data início 09 Data final 10 Concluído? 11 Sem. Epidem.
+construção 1-sede 3 /2018 12 /12 / 2019 S-sim 500 564
+2-outros 12 / 12 /2009 S N-não
+12 Atividade
+1-LI - Levantamento de índice 2 -Lil+T - Levantamento de índice+Tratamento 3- PE-Ponto Estratégico
+2 4-T - Tratamento 5-DF-Delimitação de Foco 6-PVE-Pesquisa Vetoria Especial
+RESUMO DO TRABALHO DE CAMPO
+13 Total  Imóveis trabalhados por tipo 11º imóveis 23 Pendência
+quart. 14 15 16 17 18 19 20 Trat 21 Trat 22 Inspe Amostra 24 25 26 Recu
+concl Residência Comércio TB PE Outro Total Focal Perifoca cionados Coletadas Recusa Fechados perados
+tb 12 10 12 20 15 69 10 12 34 7 ßim não não
+TB - terreno baldio PE- Ponto Estratégico
+N° depósitos inspecionados por tipo 35 Depósito
+27 A1 28 A2 29 B 30C 31 D1 32 D2 33 E 34 Total Eliminado
+10 2 3 5 5 20 10 55 sim
+Depósitos Tratados Adulticida 44 Total de 45 otal Dias
+Larvicida (1) Larvicida (2) 42 43Qtde Agentes na Trabalhados
+36 Tipo 37 Otde.(Gramnas) 38 Gt dep trat 39 Tipo 40 Otde.(Gramas) 41 Qt.dep trat fipo (Cargas) semana na semana
+de tempo 32 34 à vista 23 33 44 9 78 90
+RESUMO DO LABORATÓRIO
+N° depósitos com espécimes por tipo
+46 A1 47 A2 48 B 49 C 50 D1 S1 D2 52 E 53 Total
+com Aedes aegypti 12 12 12 12 12 12 12 84
+com Aedes albopictus 10 10 10 10 10 10 10 70
+A1 - caixa d'água (elevado) A2 - Outros depósitos de armazenamento de água (baixo) B - Pequenos depósitos móveis C - Depósitos fixos
+D1 - Pneus e outros materiais rodantes D2 - Lixo (recipientes plásticos, latas) sucatas, entulhos E- Depósitos naturais
+Nº de imóveis com espécimes, por tipo N° de exemplares
+54 Resi- 55 Comér- 56 Terreno Ponto Es- 58 Outros 59 Total [60|Larvas61 Pupas62 Exúvia 63Adultos
+dência cio Baldio tratégico de pupa
+com Aedes aegypti 10 10 10 10 10 50 24 24 24 3
+com Aedes albopictus 10 10 10 10 10 50 24 42 23 3
+outros 10 10 10 10 10 50 24 34 23 2
+64 N° e seq. dos quarteirões com 65 N° e seq. dos quarteirões com 66 N° e seq. dos quarteirões com Aedes
+Aedes aegypti Aedes albopictus aegypti + Aedes albopictus
+12 A 10 /b 4 1 C 66 ; D 4/C 12A 4 1C 10 b$ 12sA 4/C 661 10/b
+12′ A 10/b 41 C 4/ C 10/b 12/ A 4 1C 66 D 4 C 10/b 12 /A 66D
+12 /A 10 /b 10 b 66! D 4 12 ≤A 4 C 66 / D 10/b 4 12 }A
+66
+10 b 12 A 10 b 66 D 4  C 12/A 10/b 66, D 10′b 4 / C 12 /A 66D
+10 b 12 <A 10 b 66 D 10 b 66D 10 b 12′ A 10 b 4 C 12>A 66 D
+10, b C 41 C 12<A 10 b 4 C 66 / D 12 }A 10 b 12; A 4 /C 10b
+10 b 4  C 4 C 12 A 10b 4} q 66, D 12 A 10, b 12/A 66/D 10b
+67 Visto do Supervisor Ana Correia 68 Data do visto 1/12、 2019
+FAD07 - 20/09/2006 v.2.1

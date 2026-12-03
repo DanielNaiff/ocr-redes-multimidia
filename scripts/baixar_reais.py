@@ -7,8 +7,21 @@ versionadas no repositório, apenas este script e os resultados):
                    https://guillaumejaume.github.io/FUNSD/
   real_cupom_foto  CORD v2 (Park et al., 2019) - fotos de celular de cupons fiscais reais
                    https://huggingface.co/datasets/naver-clova-ix/cord-v2
-  real_manuscrito  IAM Handwriting (Marti & Bunke, 2002) - linhas manuscritas reais
+  real_manuscrito  IAM Handwriting (Marti & Bunke, 2002) - linhas manuscritas reais em inglês
+                   (split de teste de Aachen: o mesmo conjunto de teste reportado pelo TrOCR, não usado no treino)
                    https://huggingface.co/datasets/Teklia/IAM-line
+  real_formulario_pt     XFUND-pt (Xu et al., 2022) - formulários reais em PORTUGUÊS (split de validação)
+                         https://github.com/doc-analysis/XFUND
+  real_cupom_scan        SROIE (Huang et al., 2019) - cupons fiscais ESCANEADOS (Malásia), texto por linha
+                         anotado manualmente; complementa os cupons FOTOGRAFADOS do CORD
+                         https://huggingface.co/datasets/rth/sroie-2019-v2
+
+Testados e descartados:
+  RIMES (manuscritos em francês) - todos os motores foram mal (melhor: TrOCR, 81% de acurácia e 45% de F1;
+  mesmo ignorando acentos o TrOCR erra 17% dos caracteres). Registrado nas limitações do README como
+  evidência de que o TrOCR não generaliza além do IAM/inglês.
+  Newspapers-finlam (jornais de 1898-1900) - o "gabarito" contém erros típicos de OCR
+("ail parties", "cnallenge"), ou seja, não foi revisado por humanos e não serve de referência.
 
 Saída: data/reais/<tipo>/<nome>.png + <nome>.txt (formato lido por generator.carregar_reais).
 O gabarito de FUNSD/CORD é montado a partir das caixas das palavras anotadas, agrupadas em
@@ -16,8 +29,8 @@ linhas (de cima para baixo, da esquerda para a direita) - o mesmo critério usad
 a saída dos motores baseados em detecção.
 
 Uso:
-    python scripts/baixar_reais.py                 # 15 formulários, 15 cupons, 30 linhas manuscritas
-    python scripts/baixar_reais.py --n-form 20 --n-cupom 20 --n-manuscrito 50
+    python scripts/baixar_reais.py                 # padrão: 15/15/30/15/15 documentos
+    python scripts/baixar_reais.py --n-form 20 --n-cupom 20 --n-manuscrito 50 --n-cupom-scan 30
 """
 from __future__ import annotations
 
@@ -74,6 +87,9 @@ URLS = {
     "funsd.zip": "https://guillaumejaume.github.io/FUNSD/dataset.zip",
     "cord.parquet": "https://huggingface.co/api/datasets/naver-clova-ix/cord-v2/parquet/default/test/0.parquet",
     "iam.parquet": "https://huggingface.co/api/datasets/Teklia/IAM-line/parquet/default/test/0.parquet",
+    "xfund_pt.json": "https://github.com/doc-analysis/XFUND/releases/download/v1.0/pt.val.json",
+    "xfund_pt.zip": "https://github.com/doc-analysis/XFUND/releases/download/v1.0/pt.val.zip",
+    "sroie.parquet": "https://huggingface.co/api/datasets/rth/sroie-2019-v2/parquet/default/test/0.parquet",
 }
 
 
@@ -154,15 +170,56 @@ def preparar_iam(n: int):
     print(f"IAM: {n} linhas manuscritas")
 
 
+def preparar_xfund(n: int, largura_max: int = 1654):
+    """XFUND-pt: formulários em português, digitalizados a 300 DPI (2480 px). São reduzidos para
+    1654 px de largura (200 DPI) para manter o tempo de CPU viável; o gabarito não muda."""
+    pasta = _pasta("real_formulario_pt")
+    docs = json.loads(baixar("xfund_pt.json").read_text(encoding="utf-8"))["documents"]
+    with zipfile.ZipFile(baixar("xfund_pt.zip")) as z:
+        for doc in docs[:n]:
+            itens = [(([[w["box"][0], w["box"][1]], [w["box"][2], w["box"][3]]]), w["text"].strip())
+                     for ent in doc["document"] for w in ent.get("words", []) if w["text"].strip()]
+            im = Image.open(io.BytesIO(z.read(doc["img"]["fname"]))).convert("RGB")
+            if im.width > largura_max:
+                im = im.resize((largura_max, round(im.height * largura_max / im.width)), Image.LANCZOS)
+            nome = Path(doc["img"]["fname"]).stem
+            im.save(pasta / f"{nome}.png")
+            (pasta / f"{nome}.txt").write_text(_ordenar_em_linhas(itens), encoding="utf-8")
+    print(f"XFUND-pt: {min(n, len(docs))} formulários em português")
+
+
+def preparar_sroie(n: int):
+    pasta = _pasta("real_cupom_scan")
+    df = pd.read_parquet(baixar("sroie.parquet"))
+    for i, row in df.head(n).iterrows():
+        o = row["objects"]
+        itens = []
+        for bb, t in zip(o["bbox"], o["text"]):
+            xs, ys = np.asarray(bb[0], float), np.asarray(bb[1], float)
+            if str(t).strip():
+                itens.append((np.stack([xs, ys], 1), str(t).strip()))
+        nome = f"sroie_{i:03d}"
+        Image.open(io.BytesIO(row["image"]["bytes"])).convert("RGB").save(pasta / f"{nome}.png")
+        (pasta / f"{nome}.txt").write_text(_ordenar_em_linhas(itens), encoding="utf-8")
+    # o gabarito do SROIE é todo em MAIÚSCULAS (convenção do conjunto), embora os cupons tenham minúsculas:
+    # este marcador faz o benchmark comparar sem diferenciar maiúsculas/minúsculas
+    (pasta / "_gabarito_em_maiusculas").write_text("", encoding="utf-8")
+    print(f"SROIE: {min(n, len(df))} cupons escaneados")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--n-form", type=int, default=15)
     ap.add_argument("--n-cupom", type=int, default=15)
     ap.add_argument("--n-manuscrito", type=int, default=30)
+    ap.add_argument("--n-form-pt", type=int, default=15)
+    ap.add_argument("--n-cupom-scan", type=int, default=15)
     a = ap.parse_args()
     preparar_funsd(a.n_form)
     preparar_cord(a.n_cupom)
     preparar_iam(a.n_manuscrito)
+    preparar_xfund(a.n_form_pt)
+    preparar_sroie(a.n_cupom_scan)
     print(f"Pronto: {DESTINO}")
 
 

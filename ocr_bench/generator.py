@@ -337,5 +337,7 @@ def carregar_reais(pasta: Path) -> list[dict]:
                 nome_pasta = img.parent.name if img.parent != pasta else "outros"
                 tipo = nome_pasta if nome_pasta.startswith("real_") else "real_" + nome_pasta
                 itens.append({"id": f"{tipo}_{img.stem}", "tipo": tipo, "imagem": str(img),
-                              "gabarito": gt.read_text(encoding="utf-8")})
+                              "gabarito": gt.read_text(encoding="utf-8"),
+                              # alguns conjuntos (SROIE) anotam tudo em MAIÚSCULAS por convenção
+                              "maiusculas": (img.parent / "_gabarito_em_maiusculas").exists()})
     return itens

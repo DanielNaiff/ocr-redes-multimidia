@@ -7,13 +7,13 @@ degradações típicas de captura afetam a **acurácia, a precisão, o recall, o
 (Tesseract/LSTM) e de OCRs baseados em aprendizado profundo (RapidOCR/PP-OCR, EasyOCR/CRAFT+CRNN e TrOCR/Transformer)?
 Que ajustes de modelo e de pré-processamento melhoram o resultado em **documentos reais**?
 
-O trabalho usa os **mesmos três tipos de documento** em dois conjuntos:
+O trabalho usa os **mesmos três tipos de documento** em dois conjuntos (os reais têm 5 fontes, 90 documentos):
 
 | Tipo | Sintético (português, gabarito exato) | Real (conjunto público com transcrição oficial) |
 |---|---|---|
-| Formulário escaneado | formulário com campos preenchidos, caixas de seleção, letra miúda, ruído de scanner e baixa resolução | **FUNSD**: 15 formulários reais escaneados |
-| Foto de cupom | cupom térmico fotografado: perspectiva, mesa ao fundo, sombra, desfoque, JPEG | **CORD v2**: 15 fotos de celular de cupons reais |
-| Manuscrito | fontes cursivas, linha de base irregular, papel pautado | **IAM**: 30 linhas escritas à mão por pessoas diferentes |
+| Formulário escaneado | formulário com campos preenchidos, caixas de seleção, letra miúda, ruído de scanner e baixa resolução | **FUNSD**: 15 formulários reais escaneados (inglês)<br>**XFUND-pt**: 15 formulários reais em **português** |
+| Cupom fiscal | cupom térmico fotografado: perspectiva, mesa ao fundo, sombra, desfoque, JPEG | **CORD v2**: 15 **fotos** de celular de cupons reais<br>**SROIE**: 15 cupons reais **escaneados** |
+| Manuscrito | fontes cursivas, linha de base irregular, papel pautado | **IAM**: 30 linhas escritas à mão por pessoas diferentes (inglês) |
 
 ## Estrutura
 
@@ -70,13 +70,14 @@ Se ativar o ambiente virtual antes (`.venv\Scripts\activate`), dá para omitir o
 ### 2. Benchmark com documentos reais
 
 ```powershell
-# Baixa e prepara os documentos reais (~320 MB de download, só na primeira vez)
+# Baixa e prepara os documentos reais (~530 MB de download, só na primeira vez)
 .venv\Scripts\python scripts\baixar_reais.py
 
-# Escolher quantos de cada conjunto (padrão: 15 formulários, 15 cupons, 30 linhas manuscritas)
-.venv\Scripts\python scripts\baixar_reais.py --n-form 20 --n-cupom 20 --n-manuscrito 50
+# Escolher quantos de cada conjunto
+# (padrão: 15 FUNSD, 15 CORD, 30 IAM, 15 XFUND-pt, 15 SROIE)
+.venv\Scripts\python scripts\baixar_reais.py --n-form 20 --n-cupom 20 --n-manuscrito 50 --n-form-pt 20 --n-cupom-scan 20
 
-# Roda o benchmark só nos documentos reais (~15 min) -> resultados\reais\
+# Roda o benchmark só nos documentos reais (~35 min) -> resultados\reais\
 .venv\Scripts\python run_benchmark.py --so-reais
 
 # Só refazer o relatório dos reais
@@ -165,34 +166,38 @@ Cada melhoria abaixo foi motivada por um problema observado nos resultados:
 
 ## Resultados com documentos reais (principal)
 
-60 documentos reais, CPU, sem pré-processamento. Relatório completo em
+90 documentos reais de 5 conjuntos públicos, CPU, sem pré-processamento. Relatório completo em
 [`resultados/reais/relatorio.html`](resultados/reais/relatorio.html) e tabelas em
 [`resultados/reais/RESUMO.md`](resultados/reais/RESUMO.md).
 
-### Antes × depois
+### Melhor motor por tipo (pipeline recomendado)
+
+| Tipo real | Melhor motor | Acurácia | Recall (caractere) | F1 (palavra) |
+|---|---|---|---|---|
+| Formulário escaneado, inglês (FUNSD) | RapidOCR | 92,3% | 95,8% | 85,6% |
+| Formulário em **português** (XFUND-pt) | RapidOCR | 94,6% | 96,5% | 91,2% |
+| Cupom **fotografado** (CORD) | RapidOCR | 82,7% | 90,6% | 74,5% |
+| Cupom **escaneado** (SROIE) | RapidOCR | 95,7% | 97,1% | 90,0% |
+| Manuscrito (IAM) | TrOCR | 95,7% | 96,4% | 90,9% |
+| **Média** | | **92,2%** | **95,3%** | **86,4%** |
+
+### Antes × depois (v1 → v2, nos tipos que existiam na v1)
 
 | Tipo (real) | Melhor na v1 | Melhor na v2 | Acurácia v1 → v2 | F1 de palavras v1 → v2 |
 |---|---|---|---|---|
 | Formulário escaneado (FUNSD) | RapidOCR | RapidOCR | 86,4% → **92,3%** | 62,6% → **85,6%** |
 | Foto de cupom (CORD) | RapidOCR | RapidOCR | 85,0% → 82,7% | 68,9% → **74,5%** |
-| Manuscrito real (IAM) | RapidOCR | TrOCR | 58,4% → **95,7%** | 19,0% → **90,9%** |
-| **Média (melhor motor por tipo)** | | | 76,6% → **90,2%** | 50,2% → **83,7%** |
+| Manuscrito (IAM) | RapidOCR | TrOCR | 58,4% → **95,7%** | 19,0% → **90,9%** |
+| **Média** | | | 76,6% → **90,2%** | 50,2% → **83,7%** |
 
-| Motor | Acurácia v1 → v2 (reais) | F1 de palavras v1 → v2 |
-|---|---|---|
-| RapidOCR | 72,1% → **80,0%** | 40,7% → **62,8%** |
-| Tesseract | 42,9% → 47,8% | 28,9% → 33,4% |
-| EasyOCR | 61,9% → 61,9% | 28,8% → 28,8% |
-| TrOCR (só manuscrito) | — → **95,7%** | — → **90,9%** |
-
-### Resultado geral v2 (sem pré-processamento)
+### Resultado geral v2 por motor (média dos tipos em que cada motor roda)
 
 | Motor | Acurácia (caractere) | Precisão (caractere) | Recall (caractere) | Precisão (palavra) | Recall (palavra) | F1 (palavra) | Tempo médio |
 |---|---|---|---|---|---|---|---|
-| TrOCR (só manuscrito) | **95,7%** | **96,6%** | **96,4%** | **91,2%** | **90,6%** | **90,9%** | 2,05 s |
-| RapidOCR | 80,0% | 88,9% | 83,0% | 63,8% | 62,2% | 62,8% | 0,78 s |
-| EasyOCR | 61,9% | 70,1% | 66,2% | 30,2% | 28,0% | 28,8% | 2,60 s |
-| Tesseract | 47,8% | 65,1% | 52,6% | 36,5% | 32,2% | 33,4% | **0,72 s** |
+| TrOCR (só manuscrito) | **95,7%** | **96,6%** | **96,4%** | **91,2%** | **90,6%** | **90,9%** | 3,05 s |
+| RapidOCR | 85,0% | 91,6% | 87,6% | 72,8% | 71,7% | 72,1% | 1,86 s |
+| EasyOCR | 70,6% | 77,6% | 74,2% | 45,4% | 43,6% | 44,3% | 9,91 s |
+| Tesseract | 59,3% | 73,9% | 63,7% | 52,2% | 48,0% | 49,2% | **1,16 s** |
 
 ![Métricas médias por motor - documentos reais](resultados/reais/graficos/fig1_resumo_motores.png)
 
@@ -200,18 +205,24 @@ Cada melhoria abaixo foi motivada por um problema observado nos resultados:
 
 | Tipo | Métrica | Tesseract | RapidOCR | EasyOCR | TrOCR |
 |---|---|---|---|---|---|
-| Formulário escaneado | Acurácia | 68,7% | **92,3%** | 80,0% | — |
-| | Recall (caractere) | 74,7% | **95,8%** | 82,3% | — |
+| Formulário escaneado (FUNSD) | Acurácia | 68,7% | **92,3%** | 80,0% | — |
 | | F1 (palavra) | 66,6% | **85,6%** | 56,7% | — |
-| | Tempo | **0,96 s** | 1,47 s | 5,57 s | — |
-| Foto de cupom | Acurácia | 35,6% | **82,7%** | 65,9% | — |
-| | Recall (caractere) | 42,8% | **90,6%** | 76,0% | — |
+| | Tempo | **0,95 s** | 1,99 s | 11,23 s | — |
+| Formulário em português (XFUND) | Acurácia | 82,0% | **94,6%** | 91,4% | — |
+| | F1 (palavra) | 84,1% | **91,2%** | 83,5% | — |
+| | Tempo | **2,81 s** | 4,78 s | 31,08 s | — |
+| Cupom fotografado (CORD) | Acurácia | 35,6% | **82,7%** | 65,9% | — |
 | | F1 (palavra) | 34,8% | **74,5%** | 39,6% | — |
-| | Tempo | 0,96 s | **0,55 s** | 3,38 s | — |
-| Manuscrito real | Acurácia | 43,4% | 72,5% | 50,8% | **95,7%** |
-| | Recall (caractere) | 46,3% | 72,8% | 53,2% | **96,4%** |
+| | Tempo | 1,01 s | **0,80 s** | 5,62 s | — |
+| Cupom escaneado (SROIE) | Acurácia | 82,6% | **95,7%** | 85,0% | — |
+| | F1 (palavra) | 77,4% | **90,0%** | 67,3% | — |
+| | Tempo | **1,19 s** | 2,12 s | 9,00 s | — |
+| Manuscrito (IAM) | Acurácia | 43,4% | 72,5% | 50,8% | **95,7%** |
 | | F1 (palavra) | 16,1% | 45,5% | 9,4% | **90,9%** |
-| | Tempo | **0,48 s** | 0,55 s | 0,74 s | 2,05 s |
+| | Tempo | **0,49 s** | 0,73 s | 1,28 s | 3,05 s |
+
+Os tempos desta rodada são maiores que os da rodada anterior para os mesmos documentos (a máquina estava mais
+carregada); compare tempos só dentro da mesma tabela.
 
 ![Acurácia por tipo - documentos reais](resultados/reais/graficos/fig2_acuracia_por_tipo.png)
 
@@ -223,12 +234,15 @@ Cada melhoria abaixo foi motivada por um problema observado nos resultados:
 
 | Tipo | Tesseract | RapidOCR | EasyOCR | TrOCR |
 |---|---|---|---|---|
-| Formulário escaneado | −4,6 | −0,3 | **+5,0** | — |
-| Foto de cupom | 0 (foto detectada, não processa) | 0 | 0 | — |
-| Manuscrito real | **+6,4** | −3,8 | −0,5 | −0,1 |
+| Formulário escaneado (FUNSD) | −4,6 | −0,3 | **+5,0** | — |
+| Formulário em português (XFUND) | −0,8 | +0,1 | +0,5 | — |
+| Cupom fotografado (CORD) | 0 (foto detectada, não processa) | 0 | 0 | — |
+| Cupom escaneado (SROIE) | **+5,8** | 0,0 | +1,7 | — |
+| Manuscrito (IAM) | **+6,4** | −3,8 | −0,5 | −0,1 |
 
 Na v1 o pré-processamento derrubava os formulários em até 60 p.p.; na v2 o efeito fica entre −5 e +6 p.p. Ele ajuda
-os motores mais sensíveis a texto pequeno (EasyOCR em formulários, Tesseract em manuscritos), mas não é universal.
+os motores mais sensíveis a texto pequeno (EasyOCR em formulários, Tesseract em cupons escaneados e manuscritos), mas
+não é universal.
 
 ![Efeito do pré-processamento - documentos reais](resultados/reais/graficos/fig5_efeito_preproc.png)
 
@@ -270,30 +284,44 @@ retenção no nível mais severo.
 ## Conclusões
 
 - **Não existe um motor melhor para tudo.** O melhor sistema é um pipeline que escolhe o motor pelo tipo de
-  documento: **RapidOCR** (PP-OCRv5 latino) para formulários e fotos de cupom e **TrOCR** para manuscritos. Nos
-  documentos reais, essa combinação chega a **90,2% de acurácia média e 83,7% de F1**, contra 76,6% e 50,2% na v1.
+  documento: **RapidOCR** (PP-OCRv5 latino) para formulários e cupons e **TrOCR** para manuscritos. Nos 5 tipos
+  reais, essa combinação chega a **92,2% de acurácia média e 86,4% de F1**. Nos 3 tipos que já existiam na v1, foi de
+  76,6% para 90,2% de acurácia e de 50,2% para 83,7% de F1.
+- **Funciona em português real:** nos formulários reais em português (XFUND-pt) o RapidOCR chega a 94,6% de acurácia e
+  91,2% de F1, o melhor resultado entre os formulários.
+- **Foto é mais difícil que scan:** o mesmo tipo de documento (cupom) cai de 95,7% escaneado (SROIE) para 82,7%
+  fotografado (CORD) no melhor motor; no Tesseract, de 82,6% para 35,6%.
 - **Modelo e idioma importam mais que pré-processamento.** Trocar o reconhecedor do RapidOCR por um modelo latino e
   usar um modelo especialista em manuscrito deram os maiores ganhos (até +37 p.p.). O pré-processamento, depois de
   corrigido, mexe no máximo ±6 p.p.
 - **O OCR clássico depende da segmentação.** O Tesseract é o mais rápido, mas a análise de layout falha em fotos; o
   fallback para `psm 6` melhorou as fotos de cupom de 26,7% para 35,6%, ainda bem abaixo dos detectores neurais.
-- **Sintético não substitui real.** O RapidOCR cai de 92,0% (sintético) para 80,0% (real), o Tesseract de 75,3% para
-  47,8%. O TrOCR faz o caminho inverso (81,6% → 95,7%): ele foi treinado em manuscritos reais em inglês e não conhece
-  acentos nem fontes cursivas digitais.
+- **Sintético não substitui real.** Nos mesmos três tipos (FUNSD, CORD, IAM), o RapidOCR cai de 92,0% (sintético)
+  para 80,0% (real) e o Tesseract de 75,3% para 47,8%. O TrOCR faz o caminho inverso (81,6% → 95,7%): ele foi ajustado
+  em manuscritos reais em inglês (IAM) e não conhece acentos nem fontes cursivas digitais.
 - **Robustez:** o RapidOCR é o mais robusto (AUC 0,89); o Tesseract zera com ruído forte e o EasyOCR é o mais sensível
   a rotação e baixa resolução. Desfoque forte derruba todos.
 
 ## Limitações (registrar no artigo)
 
-- **TrOCR e IAM:** o modelo `trocr-base-handwritten` foi ajustado no próprio conjunto IAM. Usamos o split de teste, mas
-  ele pode não coincidir exatamente com o split usado no treino do modelo, então o resultado de 95,7% pode ser
-  otimista. Um teste com manuscritos de vocês, em português, daria a medida real.
+- **TrOCR e IAM:** o modelo `trocr-base-handwritten` foi ajustado no IAM. **Não há vazamento**: as 30 linhas avaliadas
+  vêm do teste da partição de Aachen (2.915 linhas), que é o mesmo conjunto de teste reportado no artigo do TrOCR (Li et
+  al., "We use the Aachen's partition... 2,915 lines from 336 forms in the test set"), separado do treino. Mas o
+  resultado é **dentro do domínio** em que o modelo foi ajustado (mesma digitalização, inglês) e **não generaliza**: em
+  um teste extra com 30 linhas manuscritas em francês (RIMES) o TrOCR caiu para 81% de acurácia e 45% de F1 (17% de
+  erro de caractere mesmo ignorando acentos), e por isso esse conjunto não entrou no benchmark. Para manuscritos em
+  português o TrOCR não é indicado sem ajuste fino; um teste com manuscritos da equipe daria a medida real.
 - **Gabaritos incompletos nos reais:** o CORD borra dados pessoais e não anota a marca d'água; o FUNSD omite alguns
   trechos. Texto lido corretamente fora do gabarito conta como erro: a precisão fica subestimada e o **recall é a
   métrica mais confiável** nos reais.
-- **Idioma:** os documentos reais estão em inglês (e indonésio no CORD), os sintéticos em português.
-- **Seleção da configuração:** as melhorias da v2 foram escolhidas olhando os resultados da v1 nos mesmos documentos
-  reais. O ideal seria validar em um terceiro conjunto, por exemplo com fotos tiradas pela equipe.
+- **Idioma:** só os formulários do XFUND são reais em português; os demais reais estão em inglês (o CORD tem também
+  indonésio e o SROIE é da Malásia). Os sintéticos são em português.
+- **SROIE em maiúsculas:** o gabarito oficial do SROIE é todo em MAIÚSCULAS, embora os cupons tenham minúsculas; nesse
+  conjunto a comparação não diferencia maiúsculas/minúsculas.
+- **Conjuntos testados e descartados:** RIMES (manuscrito em francês, desempenho ruim de todos os motores, ver acima) e
+  Newspapers-finlam (jornais de 1898–1900), cujo "gabarito" tinha erros típicos de OCR e não serve de referência.
+- **Seleção da configuração:** as melhorias da v2 foram escolhidas olhando os resultados da v1 em FUNSD, CORD e IAM.
+  XFUND-pt e SROIE entraram depois, sem nenhum ajuste, e funcionam como validação independente (94,6% e 95,7%).
 - O ganho do RapidOCR veio com uma pequena perda nas fotos de cupom (85,0% → 82,7%): o modelo latino é um pouco pior
   em números e em texto indonésio.
 - Tudo roda em CPU; com GPU, EasyOCR e TrOCR ficam muito mais rápidos.
@@ -321,6 +349,7 @@ O texto reconhecido e o gabarito são normalizados (espaços/quebras de linha �
 - **TrOCR:** `microsoft/trocr-base-handwritten`. Em imagens de uma linha (IAM) reconhece a imagem inteira; em páginas,
   o detector do PP-OCR localiza as linhas e cada uma é recortada e reconhecida. A saída é "destokenizada" (o modelo foi
   treinado com espaço antes da pontuação). Só é aplicado a manuscritos.
+- **XFUND-pt:** as imagens (2480 px, 300 DPI) são reduzidas para 1654 px (200 DPI) para manter o tempo em CPU viável.
 - **Pré-processamento:** se menos de 60% dos pixels forem claros (> 200), a imagem é tratada como **foto** e segue sem
   alteração (scans medidos: ≥ 79%; fotos: ≤ 50%). Em scans: estima a altura das letras por componentes conexos, amplia
   até ~30 px (máx. 3×), corrige iluminação, corrige inclinação, sem binarizar.

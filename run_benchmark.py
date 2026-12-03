@@ -54,7 +54,8 @@ def experimento_tipos(docs, motores, com_preproc, pasta_saidas):
                     continue
                 texto, dt = _rodar(m, entrada)
                 k += 1
-                r = metrics.avaliar(d["gabarito"], texto)
+                # gabarito todo em maiúsculas (convenção do SROIE): compara sem diferenciar caixa
+                r = metrics.avaliar(d["gabarito"], texto.upper() if d.get("maiusculas") else texto)
                 linhas.append({"id": d["id"], "tipo": d["tipo"], "motor": m.nome, "preproc": pp,
                                "tempo_ocr_s": dt, "tempo_preproc_s": t_pp if pp else 0.0,
                                "tempo_total_s": dt + (t_pp if pp else 0.0),

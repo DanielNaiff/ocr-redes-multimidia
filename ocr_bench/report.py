@@ -24,6 +24,8 @@ NOMES_TIPO = {
     "formulario": "Formulário escaneado", "cupom_foto": "Foto de cupom", "manuscrito": "Manuscrito",
     "real_formulario": "Formulário escaneado (FUNSD)", "real_cupom_foto": "Foto de cupom (CORD)",
     "real_manuscrito": "Manuscrito real (IAM)",
+    "real_formulario_pt": "Formulário em português (XFUND)", "real_cupom_scan": "Cupom escaneado (SROIE)",
+    "real_manuscrito_frances": "Manuscrito em francês (RIMES)",
 }
 METRICAS = {
     "acuracia_char": "Acurácia (caractere)", "precisao_char": "Precisão (caractere)", "recall_char": "Recall (caractere)",
