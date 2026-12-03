@@ -1,54 +1,39 @@
-"""Baixa e prepara documentos REAIS com transcrição oficial (gabarito).
+"""Baixa e prepara conjuntos públicos de documentos reais com transcrição oficial.
 
-Conjuntos públicos usados (licenças de uso acadêmico/pesquisa; as imagens NÃO são
-versionadas no repositório, apenas este script e os resultados):
-
-  real_formulario  FUNSD (Jaume et al., 2019) - formulários reais escaneados, ruidosos
-                   https://guillaumejaume.github.io/FUNSD/
-  real_cupom_foto  CORD v2 (Park et al., 2019) - fotos de celular de cupons fiscais reais
-                   https://huggingface.co/datasets/naver-clova-ix/cord-v2
-  real_manuscrito  IAM Handwriting (Marti & Bunke, 2002) - linhas manuscritas reais em inglês
-                   (split de teste de Aachen: o mesmo conjunto de teste reportado pelo TrOCR, não usado no treino)
-                   https://huggingface.co/datasets/Teklia/IAM-line
-  real_formulario_pt     XFUND-pt (Xu et al., 2022) - formulários reais em PORTUGUÊS (split de validação)
-                         https://github.com/doc-analysis/XFUND
-  real_cupom_scan        SROIE (Huang et al., 2019) - cupons fiscais ESCANEADOS (Malásia), texto por linha
-                         anotado manualmente; complementa os cupons FOTOGRAFADOS do CORD
-                         https://huggingface.co/datasets/rth/sroie-2019-v2
-
-Saída: data/reais/<tipo>/<nome>.png + <nome>.txt (formato lido por generator.carregar_reais).
-O gabarito de FUNSD/CORD é montado a partir das caixas das palavras anotadas, agrupadas em
-linhas (de cima para baixo, da esquerda para a direita) - o mesmo critério usado para ordenar
-a saída dos motores baseados em detecção.
+Conjuntos suportados:
+- real_formulario: FUNSD
+- real_cupom_foto: CORD v2
+- real_manuscrito: IAM Handwriting (split de teste de Aachen)
+- real_formulario_pt: XFUND-pt
+- real_cupom_scan: SROIE
 
 Uso:
-    python scripts/baixar_reais.py                 # padrão: 15/15/30/15/15 documentos
+    python scripts/baixar_reais.py
     python scripts/baixar_reais.py --n-form 20 --n-cupom 20 --n-manuscrito 50 --n-cupom-scan 30
 """
-from __future__ import annotations
 
 import argparse
 import io
 import json
-import re
 import shutil
 import sys
 import urllib.request
 import zipfile
 from pathlib import Path
 
+import numpy as np
+import pandas as pd
+from PIL import Image
+
 RAIZ = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(RAIZ))
+if str(RAIZ) not in sys.path:
+    sys.path.insert(0, str(RAIZ))
 
-import pandas as pd  # noqa: E402
-from PIL import Image  # noqa: E402
-
-import numpy as np  # noqa: E402
+from ocr_bench.engines import destokenizar
 
 
 def _ordenar_em_linhas(itens) -> str:
-    """Agrupa caixas anotadas em linhas e junta as palavras; caixas praticamente encostadas
-    (ex.: '614' '-466' '-5087') são unidas sem espaço, como aparecem impressas."""
+    """Agrupa caixas anotadas em linhas e une fragmentos de pontuação próximos."""
     if not itens:
         return ""
     cx = []
@@ -68,11 +53,11 @@ def _ordenar_em_linhas(itens) -> str:
         l.sort(key=lambda c: c[2])
         s = l[0][4]
         for ant, c in zip(l, l[1:]):
-            # cola só fragmentos de pontuação/números encostados (ex.: "17" ":46", "(614)" "-466")
             colar = c[2] - ant[3] < 0.3 * alt and (c[4][0] in ",.:;)/-%" or ant[4][-1] in "(/-$")
             s += ("" if colar else " ") + c[4]
         saida.append(s)
     return "\n".join(saida)
+
 
 CACHE = RAIZ / "data" / "cache"
 DESTINO = RAIZ / "data" / "reais"
@@ -118,7 +103,6 @@ def preparar_funsd(n: int):
                     x0, y0, x1, y1 = w["box"]
                     if w["text"].strip():
                         itens.append(([[x0, y0], [x1, y1]], w["text"].strip()))
-            # FUNSD separa pontuação em "palavras" próprias; a união por proximidade as recola
             img = z.read(f"dataset/testing_data/images/{nome}.png")
             Image.open(io.BytesIO(img)).convert("RGB").save(pasta / f"{nome}.png")
             (pasta / f"{nome}.txt").write_text(_ordenar_em_linhas(itens), encoding="utf-8")
@@ -143,20 +127,11 @@ def preparar_cord(n: int):
     print(f"CORD: {min(n, len(df))} cupons")
 
 
-def destokenizar(t: str) -> str:
-    """O IAM separa pontuação por espaços ('song , a'); volta ao texto como está escrito."""
-    t = re.sub(r" ([,.;:?!)])", r"\1", t)
-    t = re.sub(r"\( ", "(", t)
-    t = re.sub(r" '(s|t|ll|re|ve|d|m)\b", r"'\1", t)
-    t = re.sub(r'" (.*?) "', r'"\1"', t)
-    return re.sub(r"\s+", " ", t).strip()
-
-
 def preparar_iam(n: int):
     pasta = _pasta("real_manuscrito")
     df = pd.read_parquet(baixar("iam.parquet"))
-    passo = max(1, len(df) // n)  # amostra espaçada => vários escritores diferentes
-    for k, (i, row) in enumerate(df.iloc[::passo].head(n).iterrows()):
+    passo = max(1, len(df) // n)
+    for _, (i, row) in enumerate(df.iloc[::passo].head(n).iterrows()):
         nome = f"iam_{i:04d}"
         Image.open(io.BytesIO(row["image"]["bytes"])).convert("RGB").save(pasta / f"{nome}.png")
         (pasta / f"{nome}.txt").write_text(destokenizar(row["text"]), encoding="utf-8")
@@ -164,14 +139,18 @@ def preparar_iam(n: int):
 
 
 def preparar_xfund(n: int, largura_max: int = 1654):
-    """XFUND-pt: formulários em português, digitalizados a 300 DPI (2480 px). São reduzidos para
-    1654 px de largura (200 DPI) para manter o tempo de CPU viável; o gabarito não muda."""
+    """Reduz imagens de 300 DPI (2480 px) para 200 DPI (1654 px) para manter tempo de CPU viável."""
     pasta = _pasta("real_formulario_pt")
     docs = json.loads(baixar("xfund_pt.json").read_text(encoding="utf-8"))["documents"]
     with zipfile.ZipFile(baixar("xfund_pt.zip")) as z:
         for doc in docs[:n]:
-            itens = [(([[w["box"][0], w["box"][1]], [w["box"][2], w["box"][3]]]), w["text"].strip())
-                     for ent in doc["document"] for w in ent.get("words", []) if w["text"].strip()]
+            itens = []
+            for ent in doc["document"]:
+                for w in ent.get("words", []):
+                    texto_w = w["text"].strip()
+                    if texto_w:
+                        box = [[w["box"][0], w["box"][1]], [w["box"][2], w["box"][3]]]
+                        itens.append((box, texto_w))
             im = Image.open(io.BytesIO(z.read(doc["img"]["fname"]))).convert("RGB")
             if im.width > largura_max:
                 im = im.resize((largura_max, round(im.height * largura_max / im.width)), Image.LANCZOS)
@@ -194,8 +173,7 @@ def preparar_sroie(n: int):
         nome = f"sroie_{i:03d}"
         Image.open(io.BytesIO(row["image"]["bytes"])).convert("RGB").save(pasta / f"{nome}.png")
         (pasta / f"{nome}.txt").write_text(_ordenar_em_linhas(itens), encoding="utf-8")
-    # o gabarito do SROIE é todo em MAIÚSCULAS (convenção do conjunto), embora os cupons tenham minúsculas:
-    # este marcador faz o benchmark comparar sem diferenciar maiúsculas/minúsculas
+    # O gabarito oficial do SROIE está todo em maiúsculas; o marcador sinaliza comparação case-insensitive
     (pasta / "_gabarito_em_maiusculas").write_text("", encoding="utf-8")
     print(f"SROIE: {min(n, len(df))} cupons escaneados")
 

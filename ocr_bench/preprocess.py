@@ -1,35 +1,33 @@
-"""Pré-processamento ADAPTATIVO aplicado antes do OCR.
+"""Pré-processamento adaptativo aplicado antes do OCR.
 
-A versão 1 deste trabalho usava um pipeline fixo (mediana 3x3 + binarização de Otsu). Nos documentos
-reais ela piorou o resultado em até 60 p.p.: em texto pequeno (letras de 6-8 px, como nos formulários
-do FUNSD) o filtro e a binarização apagam e fundem os traços. A versão 2 se adapta ao documento:
-
-1. Estima a altura típica dos caracteres (componentes conexos da imagem binarizada).
-2. Se o texto for pequeno, AMPLIA a imagem (interpolação bicúbica) até ~30 px de altura de caractere,
-   faixa em que os reconhecedores foram treinados (Tesseract recomenda ~300 DPI).
-3. Corrige a iluminação (divide a imagem pelo fundo estimado por fechamento morfológico,
-   com janela proporcional ao tamanho da letra) -> remove sombras e gradientes de fotos.
+1. Estima a altura típica dos caracteres por componentes conexos.
+2. Se o texto for pequeno, amplia a imagem por interpolação bicúbica até ~30 px de altura.
+3. Corrige iluminação dividindo pelo fundo estimado via fechamento morfológico.
 4. Corrige a inclinação (deskew) pelo perfil de projeção horizontal.
-5. NÃO binariza: entrega tons de cinza, preservando a informação de borda que as redes neurais usam.
+5. Mantém a imagem em tons de cinza (sem binarizar) para preservar informação de borda.
 """
-from __future__ import annotations
 
 import cv2
 import numpy as np
 
-ALTURA_ALVO = 30  # px de altura de caractere desejada
+ALTURA_ALVO = 30  # altura de caractere desejada em pixels
 ESCALA_MAX = 3.0
 LADO_MAX = 4000
+LIMIAR_FUNDO_CLARO = 0.6
 
 
 def altura_caracteres(cinza: np.ndarray) -> float | None:
     """Mediana da altura dos componentes conexos com tamanho de caractere."""
     _, b = cv2.threshold(cinza, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
-    n, _, stats, _ = cv2.connectedComponentsWithStats(b, connectivity=8)
+    _, _, stats, _ = cv2.connectedComponentsWithStats(b, connectivity=8)
     H, W = cinza.shape
-    hs = [s[cv2.CC_STAT_HEIGHT] for s in stats[1:]
-          if 4 <= s[cv2.CC_STAT_HEIGHT] <= 0.25 * H and s[cv2.CC_STAT_WIDTH] <= 0.3 * W
-          and s[cv2.CC_STAT_AREA] >= 10]
+    hs = [
+        s[cv2.CC_STAT_HEIGHT]
+        for s in stats[1:]
+        if 4 <= s[cv2.CC_STAT_HEIGHT] <= 0.25 * H
+        and s[cv2.CC_STAT_WIDTH] <= 0.3 * W
+        and s[cv2.CC_STAT_AREA] >= 10
+    ]
     return float(np.median(hs)) if len(hs) >= 8 else None
 
 
@@ -52,7 +50,7 @@ def estimar_inclinacao(binaria_inv: np.ndarray) -> float:
         score = float(np.var(rot.sum(axis=1)))
         if score > melhor_score:
             melhor, melhor_score = ang, score
-    return melhor
+    return float(melhor)
 
 
 def rotacionar(img: np.ndarray, ang: float, borda=255) -> np.ndarray:
@@ -66,24 +64,18 @@ def rotacionar(img: np.ndarray, ang: float, borda=255) -> np.ndarray:
 
 
 def parece_foto(cinza: np.ndarray) -> bool:
-    """Scans têm fundo claro quase uniforme (>79% dos pixels acima de 200 nos dados medidos);
-    fotos têm mesa, sombra e bordas escuras (<50%). Limiar no meio: 60%."""
+    """Scans costumam ter fundo claro uniforme (>79% acima de 200); fotos ficam abaixo de 50%."""
     return float((cinza > 200).mean()) < LIMIAR_FUNDO_CLARO
 
 
-LIMIAR_FUNDO_CLARO = 0.6
-
-
 def preprocessar(img_bgr: np.ndarray, info: dict | None = None) -> np.ndarray:
-    """Pré-processamento seletivo: só é aplicado a documentos digitalizados (scans).
-    Em fotos, todas as variantes testadas (ampliação, correção de iluminação, deskew) pioraram
-    os três motores, então a imagem segue inalterada."""
+    """Pré-processamento seletivo aplicado apenas a documentos digitalizados (scans)."""
     cinza = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY)
     if parece_foto(cinza):
         if info is not None:
             info.update({"modo": "foto (sem pré-processamento)", "escala": 1.0, "deskew_graus": 0.0})
         return img_bgr
-    if np.median(cinza) < 110:  # texto claro em fundo escuro (slides): inverte
+    if np.median(cinza) < 110:  # texto claro em fundo escuro
         cinza = 255 - cinza
     h = altura_caracteres(cinza) or ALTURA_ALVO
     escala = float(np.clip(ALTURA_ALVO / h, 1.0, ESCALA_MAX))

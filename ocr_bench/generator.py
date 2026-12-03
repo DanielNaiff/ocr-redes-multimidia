@@ -1,20 +1,8 @@
-"""Gerador de documentos sintéticos com gabarito (ground truth) conhecido.
+"""Gerador de documentos sintéticos com gabarito conhecido.
 
-Os três tipos espelham os três conjuntos de documentos REAIS usados no trabalho, para que
-sintético e real sejam diretamente comparáveis:
-
-    formulario   <-> FUNSD  - formulário escaneado: rótulos + campos preenchidos (datilografados ou
-                              à mão), caixas de seleção, observação em letra miúda, ruído de scanner
-                              e baixa resolução (texto pequeno)
-    cupom_foto   <-> CORD   - cupom de impressora térmica FOTOGRAFADO com celular: perspectiva,
-                              mesa ao fundo, sombra, desfoque e compressão JPEG
-    manuscrito   <-> IAM    - escrita à mão simulada com fontes cursivas, linha de base irregular,
-                              papel pautado
-
-Cada documento gera <id>.png e <id>.txt (gabarito) em data/sinteticos/<tipo>/.
-Todos os nomes, órgãos, lojas e valores são fictícios.
+Os três tipos (formulario, cupom_foto e manuscrito) espelham os conjuntos reais
+usados no benchmark. Cada documento gera <id>.png e <id>.txt em data/sinteticos/<tipo>/.
 """
-from __future__ import annotations
 
 import json
 import random
@@ -26,11 +14,48 @@ from PIL import Image, ImageDraw, ImageFont
 
 from . import RAIZ, degrade
 
-FONTES_DIR = Path(r"C:\Windows\Fonts")
-FONTES_IMPRESSO = ["times.ttf", "arial.ttf", "georgia.ttf", "calibri.ttf", "verdana.ttf"]
-FONTES_MANUSCRITO = ["Inkfree.ttf", "segoepr.ttf", "segoesc.ttf"]
-FONTE_MONO = "consola.ttf"
-FONTE_NEGRITO = "arialbd.ttf"
+FONTES_BUSCA = [
+    Path(r"C:\Windows\Fonts"),
+    Path("/usr/share/fonts"),
+    Path("/usr/local/share/fonts"),
+    Path("/System/Library/Fonts"),
+    Path("/Library/Fonts"),
+]
+
+FONTES_IMPRESSO = [
+    "times.ttf",
+    "arial.ttf",
+    "georgia.ttf",
+    "calibri.ttf",
+    "verdana.ttf",
+    "DejaVuSerif.ttf",
+    "DejaVuSans.ttf",
+    "LiberationSerif-Regular.ttf",
+    "LiberationSans-Regular.ttf",
+]
+FONTES_NEGRITO = [
+    "arialbd.ttf",
+    "timesbd.ttf",
+    "DejaVuSans-Bold.ttf",
+    "DejaVuSerif-Bold.ttf",
+    "LiberationSans-Bold.ttf",
+]
+FONTES_MONO = [
+    "consola.ttf",
+    "cour.ttf",
+    "DejaVuSansMono.ttf",
+    "LiberationMono-Regular.ttf",
+]
+FONTES_MANUSCRITO = [
+    "Inkfree.ttf",
+    "segoepr.ttf",
+    "segoesc.ttf",
+    "Z003-MediumItalic.otf",
+    "DejaVuSerif-Italic.ttf",
+    "DejaVuSans-Oblique.ttf",
+]
+
+_CACHE_FONTES: dict[str, Path | None] = {}
 
 FRASES = [
     "A transmissão de vídeo pela Internet depende da largura de banda disponível.",
@@ -83,8 +108,37 @@ ASSUNTOS = ["Revisão de nota da segunda avaliação", "Trancamento parcial de d
             "Emissão de declaração de vínculo", "Aproveitamento de estudos", "Segunda chamada de prova"]
 
 
-def _fonte(nome: str, tam: int) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(str(FONTES_DIR / nome), tam)
+def _procurar_fonte(nome: str) -> Path | None:
+    if nome in _CACHE_FONTES:
+        return _CACHE_FONTES[nome]
+    encontrado = None
+    for base in FONTES_BUSCA:
+        if not base.exists():
+            continue
+        direto = base / nome
+        if direto.is_file():
+            encontrado = direto
+            break
+        achado = next(base.rglob(nome), None)
+        if achado and achado.is_file():
+            encontrado = achado
+            break
+    _CACHE_FONTES[nome] = encontrado
+    return encontrado
+
+
+def _disponiveis(candidatos: list[str]) -> list[str]:
+    return [n for n in candidatos if _procurar_fonte(n) is not None]
+
+
+def _escolher_fonte(candidatos: list[str], tam: int, rng: random.Random | None = None):
+    validas = _disponiveis(candidatos)
+    if validas:
+        nome = rng.choice(validas) if rng is not None else validas[0]
+        caminho = _procurar_fonte(nome)
+        if caminho is not None:
+            return ImageFont.truetype(str(caminho), tam)
+    return ImageFont.load_default(size=tam)
 
 
 def _quebrar(texto: str, fonte, largura: int) -> list[str]:
@@ -106,13 +160,20 @@ def _pil_para_bgr(img: Image.Image) -> np.ndarray:
 
 
 def _efeito_foto(bgr: np.ndarray, rng: random.Random, pad: int = 120) -> np.ndarray:
-    """Simula foto de celular: perspectiva sobre uma mesa, sombra em gradiente, desfoque, ruído e JPEG."""
+    """Simula foto de celular com perspectiva, gradiente de iluminação, desfoque e JPEG."""
     h, w = bgr.shape[:2]
     W, H = w + 2 * pad, h + 2 * pad
-    j = lambda: rng.uniform(-0.35, 0.35) * pad  # noqa: E731
+
+    def _desvio():
+        return rng.uniform(-0.35, 0.35) * pad
+
     src = np.float32([[0, 0], [w, 0], [w, h], [0, h]])
-    dst = np.float32([[pad + j(), pad + j()], [pad + w + j(), pad + j()],
-                      [pad + w + j(), pad + h + j()], [pad + j(), pad + h + j()]])
+    dst = np.float32([
+        [pad + _desvio(), pad + _desvio()],
+        [pad + w + _desvio(), pad + _desvio()],
+        [pad + w + _desvio(), pad + h + _desvio()],
+        [pad + _desvio(), pad + h + _desvio()],
+    ])
     M = cv2.getPerspectiveTransform(src, dst)
     mesa = (int(rng.uniform(30, 110)), int(rng.uniform(40, 120)), int(rng.uniform(50, 150)))
     bgr = cv2.warpPerspective(bgr, M, (W, H), borderValue=mesa)
@@ -128,7 +189,7 @@ def _efeito_foto(bgr: np.ndarray, rng: random.Random, pad: int = 120) -> np.ndar
 
 
 def _efeito_scan(bgr: np.ndarray, rng: random.Random, largura_final: int) -> np.ndarray:
-    """Simula fax/scanner antigo: tons de cinza, inclinação leve, ruído, poeira e baixa resolução."""
+    """Simula scanner antigo com tons de cinza, inclinação leve, ruído e baixa resolução."""
     cinza = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
     bgr = cv2.cvtColor(cinza, cv2.COLOR_GRAY2BGR)
     bgr = degrade.rotacao(bgr, rng.uniform(-1.5, 1.5))
@@ -142,20 +203,22 @@ def _efeito_scan(bgr: np.ndarray, rng: random.Random, largura_final: int) -> np.
     return cv2.resize(bgr, (largura_final, int(bgr.shape[0] * f)), interpolation=cv2.INTER_AREA)
 
 
-# ---------------------------------------------------------------- tipos
-
 def formulario(rng: random.Random, limpo: bool = False):
     W = 1240
-    f_lab = _fonte(rng.choice(["timesbd.ttf", "arialbd.ttf"]), 26)
-    f_val = _fonte(rng.choice([FONTE_MONO, "cour.ttf"] + FONTES_MANUSCRITO), 26)  # datilografado ou à mão
-    f_peq = _fonte("times.ttf", 20)
-    f_tit = _fonte(FONTE_NEGRITO, 32)
+    f_lab = _escolher_fonte(["timesbd.ttf", "arialbd.ttf"] + FONTES_NEGRITO[2:], 26, rng)
+    f_val = _escolher_fonte(FONTES_MONO + FONTES_MANUSCRITO, 26, rng)
+    f_peq = _escolher_fonte(FONTES_IMPRESSO, 20)
+    f_tit = _escolher_fonte(FONTES_NEGRITO, 32)
+    f_op = _escolher_fonte(FONTES_IMPRESSO, 26)
     img = Image.new("RGB", (W, 1500), "white")
     d = ImageDraw.Draw(img)
     gt: list[str] = []
     y = 50
-    cab = (f"PROTOCOLO Nº {rng.randint(2026000, 2026999)}", f"{rng.choice(CIDADES)}, "
-           f"{rng.randint(1, 28):02d}/{rng.randint(1, 12):02d}/2026", f"Pág. 0{rng.randint(1, 3)}")
+    cab = (
+        f"PROTOCOLO Nº {rng.randint(2026000, 2026999)}",
+        f"{rng.choice(CIDADES)}, {rng.randint(1, 28):02d}/{rng.randint(1, 12):02d}/2026",
+        f"Pág. 0{rng.randint(1, 3)}",
+    )
     for x, t in zip((70, 520, 1050), cab):
         d.text((x, y), t, font=f_peq, fill=(30, 30, 30))
     gt.append(" ".join(cab))
@@ -183,18 +246,18 @@ def formulario(rng: random.Random, limpo: bool = False):
                 x = 680
             d.text((x, y), lab, font=f_lab, fill=(10, 10, 10))
             xv = x + f_lab.getlength(lab) + 14
-            fim = (640 if len(campos) > 1 and k == 0 else W - 70)
+            fim = 640 if len(campos) > 1 and k == 0 else W - 70
             d.line([xv - 4, y + 34, fim, y + 34], fill=(40, 40, 40), width=2)
             d.text((xv + 6, y + rng.randint(-3, 2)), val, font=f_val, fill=rng.choice([(15, 15, 15), (20, 30, 120)]))
             partes += [lab, val]
         gt.append(" ".join(partes))
         y += 66
-    # caixas de seleção
+
+    # Caixas de seleção
     d.text((70, y), "Modalidade:", font=f_lab, fill=(10, 10, 10))
     x = 70 + f_lab.getlength("Modalidade:") + 30
     opcoes = ["Presencial", "Remoto", "Híbrido"]
     marcada = rng.randrange(3)
-    f_op = _fonte("times.ttf", 26)
     for i, op in enumerate(opcoes):
         d.rectangle([x, y + 6, x + 22, y + 28], outline=(0, 0, 0), width=2)
         if i == marcada:
@@ -204,7 +267,8 @@ def formulario(rng: random.Random, limpo: bool = False):
         x += 32 + f_op.getlength(op) + 50
     gt.append("Modalidade: " + " ".join(opcoes))
     y += 80
-    # observação em letra miúda dentro de um quadro
+
+    # Observação em fonte menor dentro de um quadro
     obs = "OBSERVAÇÃO: " + " ".join(rng.sample(FRASES, 2))
     linhas_obs = _quebrar(obs, f_peq, W - 200)
     d.rectangle([70, y - 12, W - 70, y + 30 * len(linhas_obs) + 8], outline=(0, 0, 0), width=2)
@@ -219,16 +283,21 @@ def formulario(rng: random.Random, limpo: bool = False):
     img = img.crop((0, 0, W, y + 70))
     bgr = _pil_para_bgr(img)
     if not limpo:
-        bgr = _efeito_scan(bgr, rng, largura_final=rng.randint(780, 880))  # ~FUNSD: 754 px de largura
+        bgr = _efeito_scan(bgr, rng, largura_final=rng.randint(780, 880))
     return bgr, "\n".join(gt)
 
 
 def _cupom_render(rng):
-    fonte = _fonte(FONTE_MONO, 22)
+    fonte = _escolher_fonte(FONTES_MONO, 22)
     cols = 40
     loja = rng.choice(LOJAS)
-    linhas = [loja.center(cols).rstrip(), f"{rng.choice(CIDADES).upper()} - PA".center(cols).rstrip(),
-              "-" * cols, "CUPOM NAO FISCAL - DOCUMENTO DE TESTE", "-" * cols]
+    linhas = [
+        loja.center(cols).rstrip(),
+        f"{rng.choice(CIDADES).upper()} - PA".center(cols).rstrip(),
+        "-" * cols,
+        "CUPOM NAO FISCAL - DOCUMENTO DE TESTE",
+        "-" * cols,
+    ]
     total = 0.0
     for p in rng.sample(PRODUTOS, rng.randint(5, 8)):
         q = rng.randint(1, 4)
@@ -245,11 +314,11 @@ def _cupom_render(rng):
     largura, margem, passo = 576, 24, 32
     img = Image.new("RGB", (largura, 2 * margem + passo * len(linhas)), (250, 250, 247))
     d = ImageDraw.Draw(img)
-    cinza = rng.randint(60, 110)  # impressão térmica desbotada
+    cinza = rng.randint(60, 110)
     for i, l in enumerate(linhas):
         d.text((margem, margem + i * passo), l, font=fonte, fill=(cinza, cinza, cinza))
     bgr = _pil_para_bgr(img).astype(float)
-    for _ in range(rng.randint(1, 3)):  # faixas verticais de desgaste do cabeçote térmico
+    for _ in range(rng.randint(1, 3)):  # faixas de desgaste térmico
         x, lw = rng.randint(0, largura - 40), rng.randint(10, 40)
         bgr[:, x:x + lw] = 255 - (255 - bgr[:, x:x + lw]) * rng.uniform(0.45, 0.7)
     fade = np.linspace(0.75, 1.0, bgr.shape[0])[:, None, None] if rng.random() < 0.5 else 1.0
@@ -264,11 +333,12 @@ def cupom_foto(rng: random.Random):
 
 
 def manuscrito(rng: random.Random):
-    fonte_nome = rng.choice(FONTES_MANUSCRITO)
+    validas = _disponiveis(FONTES_MANUSCRITO)
+    fonte_candidatas = [rng.choice(validas)] if validas else FONTES_MANUSCRITO
     tam = 34
     largura, margem = 1240, 90
     frases = rng.sample(FRASES, 3)
-    fonte = _fonte(fonte_nome, tam)
+    fonte = _escolher_fonte(fonte_candidatas, tam)
     linhas = _quebrar(" ".join(frases), fonte, largura - 2 * margem - 60)
     passo = 64
     H = 2 * margem + passo * len(linhas)
@@ -280,7 +350,7 @@ def manuscrito(rng: random.Random):
     for i, l in enumerate(linhas):
         x = margem + rng.randint(-10, 10)
         for palavra in l.split():
-            f = _fonte(fonte_nome, tam + rng.randint(-3, 3))
+            f = _escolher_fonte(fonte_candidatas, tam + rng.randint(-3, 3))
             y = margem + i * passo + rng.randint(-4, 4)
             d.text((x, y), palavra, font=f, fill=tinta)
             x += f.getlength(palavra + " ") + rng.randint(-2, 6)
@@ -311,21 +381,24 @@ def gerar_dataset(destino: Path, n_por_tipo: int = 8, semente: int = 42) -> list
         for i in range(n_por_tipo):
             img, gt = fn(random.Random(f"{semente}-{tipo}-{i}"))
             itens.append(_salvar(destino / tipo, f"{tipo}_{i:02d}", tipo, img, gt))
-    # o índice em disco guarda caminhos relativos à raiz do projeto (portável entre máquinas)
     em_disco = [{**it, "imagem": _relativo(it["imagem"])} for it in itens]
     (destino / "indice.json").write_text(json.dumps(em_disco, ensure_ascii=False, indent=1), encoding="utf-8")
     return itens
 
 
 def gerar_base_robustez(destino: Path, n: int = 4, semente: int = 42) -> list[dict]:
-    """Formulários LIMPOS (sem efeito de scanner, resolução cheia): base para aplicar as degradações
-    controladas do experimento de robustez."""
-    return [_salvar(Path(destino) / "formulario_limpo", f"formulario_limpo_{i:02d}", "formulario_limpo",
-                    *formulario(random.Random(f"{semente}-robustez-{i}"), limpo=True)) for i in range(n)]
+    """Gera formulários limpos como base para as degradações do experimento de robustez."""
+    pasta = Path(destino) / "formulario_limpo"
+    itens = []
+    for i in range(n):
+        rng = random.Random(f"{semente}-robustez-{i}")
+        img, gt = formulario(rng, limpo=True)
+        itens.append(_salvar(pasta, f"formulario_limpo_{i:02d}", "formulario_limpo", img, gt))
+    return itens
 
 
 def carregar_reais(pasta: Path) -> list[dict]:
-    """Documentos reais: data/reais/<tipo>/<nome>.(png|jpg) + <nome>.txt com a transcrição."""
+    """Lê imagens reais e seus respectivos gabaritos .txt de data/reais/<tipo>/."""
     itens = []
     pasta = Path(pasta)
     if not pasta.exists():
@@ -336,8 +409,11 @@ def carregar_reais(pasta: Path) -> list[dict]:
             if gt.exists():
                 nome_pasta = img.parent.name if img.parent != pasta else "outros"
                 tipo = nome_pasta if nome_pasta.startswith("real_") else "real_" + nome_pasta
-                itens.append({"id": f"{tipo}_{img.stem}", "tipo": tipo, "imagem": str(img),
-                              "gabarito": gt.read_text(encoding="utf-8"),
-                              # alguns conjuntos (SROIE) anotam tudo em MAIÚSCULAS por convenção
-                              "maiusculas": (img.parent / "_gabarito_em_maiusculas").exists()})
+                itens.append({
+                    "id": f"{tipo}_{img.stem}",
+                    "tipo": tipo,
+                    "imagem": str(img),
+                    "gabarito": gt.read_text(encoding="utf-8"),
+                    "maiusculas": (img.parent / "_gabarito_em_maiusculas").exists(),
+                })
     return itens

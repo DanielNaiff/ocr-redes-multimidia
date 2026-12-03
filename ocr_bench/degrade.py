@@ -1,9 +1,4 @@
-"""Degradações controladas para o experimento de robustez.
-
-Cada degradação recebe a imagem BGR e um índice de nível 0..4 (0 = sem degradação).
-Os valores reais de cada nível ficam em NIVEIS para aparecerem nos gráficos/relatório.
-"""
-from __future__ import annotations
+"""Degradações controladas (níveis 0 a 4) para o experimento de robustez."""
 
 import cv2
 import numpy as np
@@ -11,8 +6,8 @@ import numpy as np
 from .preprocess import rotacionar
 
 NIVEIS = {
-    "ruido_gaussiano": {"rotulo": "Ruído gaussiano (σ)", "valores": [0, 15, 30, 50, 75]},
-    "desfoque": {"rotulo": "Desfoque gaussiano (σ px)", "valores": [0, 1.0, 1.8, 2.6, 3.5]},
+    "ruido_gaussiano": {"rotulo": "Ruído gaussiano (sigma)", "valores": [0, 15, 30, 50, 75]},
+    "desfoque": {"rotulo": "Desfoque gaussiano (sigma px)", "valores": [0, 1.0, 1.8, 2.6, 3.5]},
     "rotacao": {"rotulo": "Rotação (graus)", "valores": [0, 2, 5, 10, 15]},
     "compressao_jpeg": {"rotulo": "Compressão JPEG (qualidade)", "valores": [100, 30, 15, 8, 4]},
     "baixa_resolucao": {"rotulo": "Resolução (fator de escala)", "valores": [1.0, 0.6, 0.45, 0.35, 0.25]},
@@ -39,12 +34,12 @@ def rotacao(img, graus):
 def compressao_jpeg(img, qualidade):
     if qualidade >= 100:
         return img
-    ok, buf = cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, int(qualidade)])
+    _, buf = cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, int(qualidade)])
     return cv2.imdecode(buf, cv2.IMREAD_COLOR)
 
 
 def baixa_resolucao(img, fator):
-    """Simula digitalização em DPI menor: reduz e volta ao tamanho original."""
+    """Simula digitalização em DPI menor reduzindo e reescalando para o tamanho original."""
     if fator >= 1:
         return img
     h, w = img.shape[:2]
@@ -53,7 +48,7 @@ def baixa_resolucao(img, fator):
 
 
 def baixo_contraste(img, fator):
-    """Comprime a faixa dinâmica em torno de um cinza claro (texto 'apagado')."""
+    """Comprime a faixa dinâmica em torno de um tom claro para simular texto apagado."""
     if fator >= 1:
         return img
     return np.clip(200 + (img.astype(float) - 200) * fator, 0, 255).astype(np.uint8)
