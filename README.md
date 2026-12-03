@@ -50,14 +50,78 @@ tessdata/        modelo de português do Tesseract (por.traineddata)
 
 ## Execução
 
-```
-.venv\Scripts\python run_benchmark.py              # completo: 8 docs/tipo + robustez (~30 min em CPU)
-.venv\Scripts\python run_benchmark.py --rapido     # teste: 2 docs/tipo (~9 min)
-.venv\Scripts\python run_benchmark.py --so-relatorio   # refaz gráficos/HTML a partir dos CSVs
-.venv\Scripts\streamlit run app.py                 # demonstração ao vivo
+Todos os comandos são executados na pasta raiz do projeto (PowerShell ou Prompt de Comando).
+Se ativar o ambiente virtual antes (`.venv\Scripts\activate`), dá para omitir o prefixo `.venv\Scripts\`.
+
+### 1. Rodar o benchmark
+
+```powershell
+# Experimento completo: 8 documentos por tipo + robustez (~30 min em CPU)
+.venv\Scripts\python run_benchmark.py
+
+# Teste rápido: 2 documentos por tipo e 2 na robustez (~9 min)
+.venv\Scripts\python run_benchmark.py --rapido
+
+# Só refazer gráficos, tabelas e relatório a partir dos CSVs já gerados (segundos)
+.venv\Scripts\python run_benchmark.py --so-relatorio
 ```
 
-Abra `resultados/relatorio.html` para ver tudo. As figuras para o artigo ficam em `resultados/graficos/`.
+### 2. Variações do experimento
+
+```powershell
+# Escolher os motores (ex.: só clássico x deep learning)
+.venv\Scripts\python run_benchmark.py --motores Tesseract EasyOCR
+
+# Mudar a quantidade de documentos por tipo e de documentos na robustez
+.venv\Scripts\python run_benchmark.py --n-por-tipo 12 --docs-robustez 6
+
+# Pular a variante com pré-processamento e/ou o experimento de robustez
+.venv\Scripts\python run_benchmark.py --sem-preproc --sem-robustez
+
+# Outro dataset sintético (outra semente aleatória) e outra pasta de saída
+.venv\Scripts\python run_benchmark.py --semente 7 --saida resultados_semente7
+
+# Ver todas as opções
+.venv\Scripts\python run_benchmark.py --help
+```
+
+| Opção | Padrão | O que faz |
+|---|---|---|
+| `--n-por-tipo N` | 8 | documentos sintéticos gerados por tipo |
+| `--docs-robustez N` | 4 | documentos impressos usados no experimento de robustez |
+| `--motores ...` | todos instalados | `Tesseract`, `RapidOCR` e/ou `EasyOCR` |
+| `--sem-preproc` | — | não roda a variante com pré-processamento |
+| `--sem-robustez` | — | não roda o experimento de robustez |
+| `--rapido` | — | atalho para `--n-por-tipo 2 --docs-robustez 2` |
+| `--so-relatorio` | — | só regenera relatório/gráficos a partir dos CSVs |
+| `--semente N` | 42 | semente do gerador (mesma semente = mesmos documentos) |
+| `--saida PASTA` | `resultados` | pasta onde salvar os resultados |
+
+### 3. Demonstração ao vivo (apresentação)
+
+```powershell
+.venv\Scripts\streamlit run app.py
+```
+
+Abre no navegador (http://localhost:8501). Na barra lateral: escolha um documento do dataset ou envie
+uma imagem, aplique uma degradação e o pré-processamento, e clique em **Executar OCR** para comparar os motores
+lado a lado, com tempo e métricas. O dataset precisa ter sido gerado antes (qualquer execução do benchmark).
+
+### 4. Usar o OCR em uma imagem qualquer
+
+```powershell
+.venv\Scripts\python -c "import cv2; from ocr_bench import engines; print(engines.criar('Tesseract').reconhecer(cv2.imread('minha_foto.jpg')))"
+```
+
+Troque `Tesseract` por `RapidOCR` ou `EasyOCR`.
+
+### 5. Ver os resultados
+
+- `resultados\relatorio.html`: relatório completo (abrir no navegador)
+- `resultados\RESUMO.md`: tabelas em Markdown
+- `resultados\graficos\`: figuras PNG para o artigo
+- `resultados\exp1_tipos.csv` e `resultados\exp2_robustez.csv`: dados brutos de cada execução
+- `resultados\saidas_ocr\`: texto reconhecido por motor e documento
 
 ### Documentos reais (recomendado para o artigo)
 
